@@ -55,3 +55,30 @@ export function fakeClient(batches: SessionEvent[][], opts: { hang?: boolean } =
 export const msg = (text: string): SessionEvent => ({ type: 'agent.message', content: [{ type: 'text', text }] });
 export const toolUse = (id: string, name: string, input: unknown = {}): SessionEvent => ({ type: 'agent.custom_tool_use', id, name, input });
 export const idle = (reason: string): SessionEvent => ({ type: 'session.status_idle', stop_reason: { type: reason } });
+
+/** Serves several sessions: the script for a session is chosen by the agent id it is created with. */
+export function multiClient(scripts: Record<string, SessionEvent[][]>) {
+  const created: string[] = [];
+  const inner = new Map<string, ReturnType<typeof fakeClient>>();
+  const sent: any[] = [];
+  const client: ClaudeClientLike = {
+    beta: {
+      sessions: {
+        create: async (p) => {
+          const id = `${p.agent}#${created.length}`;
+          created.push(p.agent);
+          inner.set(id, fakeClient(scripts[p.agent] ?? [[idle('end_turn')]]));
+          return { id };
+        },
+        events: {
+          stream: (id) => inner.get(id)!.client.beta.sessions.events.stream(id),
+          send: (id, p) => {
+            sent.push(...p.events.map((e) => ({ session: id, ...e })));
+            return inner.get(id)!.client.beta.sessions.events.send(id, p);
+          },
+        },
+      },
+    },
+  };
+  return { client, created, sent };
+}
