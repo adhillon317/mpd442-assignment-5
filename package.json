@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "setup-agents": "tsx scripts/setup-agents.ts"
+    "setup-agents": "tsx scripts/setup-agents.ts",
+    "golden": "LIVE=1 vitest run --config vitest.golden.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
