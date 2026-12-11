@@ -1,1 +1,8 @@
-{}
+{
+  "environmentId": "env_018vdmtGr5xd3TNHXz2VtXse",
+  "agents": {
+    "printMaster": "agent_01PVERif94zH7SnpxyVpQhPJ",
+    "reader": "agent_01N8T1qn7QGbkYysdosqsfsi",
+    "settings": "agent_01QECqHgcQsTxc4cQsNsdMNi"
+  }
+}
