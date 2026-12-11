@@ -1,0 +1,57 @@
+import type { ClaudeClientLike, SessionEvent } from '@/lib/claude/runSession';
+
+/**
+ * A fake managed-agents client. `batches[0]` is released when the first user.message is sent;
+ * each later batch is released when we send a user.custom_tool_result. With `hang: true`
+ * nothing is ever released after the first batch (to test deadlines).
+ */
+export function fakeClient(batches: SessionEvent[][], opts: { hang?: boolean } = {}) {
+  const log: string[] = [];
+  const sent: any[] = [];
+  const queue: SessionEvent[] = [];
+  let wake: (() => void) | null = null;
+  let released = 0;
+  let closed = false;
+  const release = () => {
+    if (opts.hang && released > 0) return;
+    const b = batches[released++];
+    if (b) { queue.push(...b); wake?.(); }
+  };
+  const client: ClaudeClientLike = {
+    beta: {
+      sessions: {
+        create: async (p) => { log.push('create'); sent.push({ create: p }); return { id: 'sess_1' }; },
+        events: {
+          stream: async () => {
+            log.push('stream');
+            return {
+              [Symbol.asyncIterator]() {
+                return {
+                  async next() {
+                    while (!queue.length && !closed) await new Promise<void>((r) => (wake = r));
+                    if (closed && !queue.length) return { value: undefined, done: true as const };
+                    return { value: queue.shift()!, done: false as const };
+                  },
+                  async return() { closed = true; wake?.(); return { value: undefined, done: true as const }; },
+                };
+              },
+            };
+          },
+          send: async (_id, { events }) => {
+            for (const e of events) {
+              log.push('send:' + e.type);
+              sent.push(e);
+              if (e.type === 'user.message' || e.type === 'user.custom_tool_result') release();
+            }
+            return {};
+          },
+        },
+      },
+    },
+  };
+  return { client, log, sent };
+}
+
+export const msg = (text: string): SessionEvent => ({ type: 'agent.message', content: [{ type: 'text', text }] });
+export const toolUse = (id: string, name: string, input: unknown = {}): SessionEvent => ({ type: 'agent.custom_tool_use', id, name, input });
+export const idle = (reason: string): SessionEvent => ({ type: 'session.status_idle', stop_reason: { type: reason } });
