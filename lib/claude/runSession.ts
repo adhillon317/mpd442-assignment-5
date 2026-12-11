@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface SessionEvent { type: string; [k: string]: any }
 
 /** The slice of the Anthropic client that runSession needs, so tests can pass a fake. */
@@ -60,6 +61,7 @@ export async function runSession(client: ClaudeClientLike, opts: RunOptions): Pr
       const e = next.value;
 
       if (e.type === 'agent.message') {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const t = (e.content ?? []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
         if (t) { text += (text ? '\n' : '') + t; opts.onEvent?.({ type: 'message', text: t }); }
       } else if (e.type === 'agent.custom_tool_use') {

@@ -7,6 +7,7 @@ import type { ClaudeClientLike, SessionEvent } from '@/lib/claude/runSession';
  */
 export function fakeClient(batches: SessionEvent[][], opts: { hang?: boolean } = {}) {
   const log: string[] = [];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sent: any[] = [];
   const queue: SessionEvent[] = [];
   let wake: (() => void) | null = null;
@@ -60,6 +61,7 @@ export const idle = (reason: string): SessionEvent => ({ type: 'session.status_i
 export function multiClient(scripts: Record<string, SessionEvent[][]>) {
   const created: string[] = [];
   const inner = new Map<string, ReturnType<typeof fakeClient>>();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sent: any[] = [];
   const client: ClaudeClientLike = {
     beta: {
