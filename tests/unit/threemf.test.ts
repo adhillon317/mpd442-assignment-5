@@ -2,6 +2,7 @@ import { test, expect } from 'vitest';
 import { zipSync, strToU8 } from 'fflate';
 import { existsSync, readFileSync } from 'node:fs';
 import { parse3mf } from '@/lib/mesh/threemf';
+import type { Tri } from '@/lib/mesh/types';
 
 const cubeMesh = `<mesh><vertices>
 <vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="1" y="1" z="0"/><vertex x="0" y="1" z="0"/>
@@ -18,7 +19,7 @@ const cubeMesh = `<mesh><vertices>
 const zip = (files: Record<string, string>) =>
   Buffer.from(zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, strToU8(v)]))));
 
-const minmax = (tris: number[][][][], axis: number) => {
+const minmax = (tris: Tri[], axis: number) => {
   const vals = tris.flatMap((t) => t.map((v) => v[axis]));
   return [Math.min(...vals), Math.max(...vals)];
 };
