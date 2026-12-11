@@ -17,7 +17,7 @@ Reply (4 lines): black PETG, flat on its 30 x 30 face, needs supports because ab
 Saved row: PETG, Black, 30 x 30 x 12, 0.2 mm, 20% gyroid, 4 perimeters, supports true, risk high.
 
 ## Vase(5).3mf
-n8n prototype (earlier): 95.8 x 95.43 x 152.15 mm, fits, no overhangs, one row saved. App run: pending until the file is added as `tests/fixtures/vase.3mf` and run once.
+n8n prototype reply: printable as is, one watertight body, 95.8 x 95.43 x 152.15 mm, fits the 256 mm printer, no overhangs, default white PLA, 0.2 mm layers, 15% infill, 3 walls, 210/60 C, 50 mm/s, no supports, upright, risk low. App run: to be done by uploading the file in the finished UI (the file is on Azad's computer, not in the repo).
 
 ## Differences from n8n
 - Measuring is plain Node code (same logic as the n8n Code node); the Reader agent only judges the numbers.
