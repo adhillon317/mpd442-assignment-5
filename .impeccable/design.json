@@ -1,317 +1,393 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T00:09:17+00:00",
+  "generatedAt": "2026-12-12T00:43:34Z",
   "title": "Design System: Print Master",
   "extensions": {
     "colorMeta": {
-      "page-grey": {
+      "ground": {
         "role": "neutral",
-        "displayName": "Page Grey",
-        "canonical": "#f5f5f7",
+        "displayName": "Platform Ground",
+        "canonical": "#e8ecf1",
         "tonalRamp": [
-          "#242429",
-          "#393947",
-          "#4f4f63",
-          "#66667f",
-          "#808099",
-          "#a4a4b6",
-          "#ccccd6",
-          "#f1f1f3"
+          "#1a1f26",
+          "#3a424d",
+          "#5c6572",
+          "#8089a0",
+          "#a9b2c1",
+          "#c6cdd8",
+          "#e8ecf1",
+          "#f5f7fa"
         ]
       },
-      "surface-white": {
+      "sheet": {
         "role": "neutral",
-        "displayName": "Surface White",
+        "displayName": "Routing Sheet",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "#262626",
-          "#404040",
-          "#595959",
-          "#737373",
-          "#8c8c8c",
-          "#adadad",
-          "#d1d1d1",
-          "#f2f2f2"
+          "#2a2d31",
+          "#4d5258",
+          "#73787f",
+          "#9aa0a7",
+          "#bcc1c7",
+          "#d9dcdf",
+          "#eff0f2",
+          "#ffffff"
         ]
       },
-      "surface-tint": {
+      "well": {
         "role": "neutral",
-        "displayName": "Surface Tint",
-        "canonical": "#f0f1f4",
+        "displayName": "Well",
+        "canonical": "#f1f4f8",
         "tonalRamp": [
-          "#23242a",
-          "#363b4a",
-          "#4c5267",
-          "#616a84",
-          "#7b839e",
-          "#a1a7ba",
-          "#caced8",
-          "#f1f2f3"
+          "#1b2027",
+          "#3b434e",
+          "#5d6674",
+          "#838c9b",
+          "#aab2bf",
+          "#c9d0da",
+          "#e1e6ed",
+          "#f1f4f8"
+        ]
+      },
+      "sign-navy": {
+        "role": "secondary",
+        "displayName": "Sign Navy",
+        "canonical": "#0e2a47",
+        "tonalRamp": [
+          "#07182b",
+          "#0e2a47",
+          "#1c4270",
+          "#33608f",
+          "#5a82ac",
+          "#89a4c1",
+          "#bccbdb",
+          "#e3eaf1"
+        ]
+      },
+      "sign-mist": {
+        "role": "secondary",
+        "displayName": "Sign Mist",
+        "canonical": "#9fb3c8",
+        "tonalRamp": [
+          "#2a3a4b",
+          "#46586c",
+          "#637a91",
+          "#7f97ae",
+          "#9fb3c8",
+          "#b9c8d8",
+          "#d3dde8",
+          "#ebf0f5"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#1d1d1f",
+        "displayName": "Shop Ink",
+        "canonical": "#101820",
         "tonalRamp": [
-          "#252527",
-          "#3e3e42",
-          "#56565c",
-          "#6f6f77",
-          "#888890",
-          "#ababb0",
-          "#d0d0d3",
-          "#f2f2f3"
+          "#101820",
+          "#25303b",
+          "#3b4856",
+          "#546374",
+          "#73818f",
+          "#97a2ad",
+          "#c1c8cf",
+          "#e8ebee"
         ]
       },
       "ink-secondary": {
         "role": "neutral",
-        "displayName": "Ink Secondary",
-        "canonical": "#5e5e66",
+        "displayName": "Pencil Grey",
+        "canonical": "#4a5563",
         "tonalRamp": [
-          "#252527",
-          "#3d3d42",
-          "#56565d",
-          "#6e6e77",
-          "#888891",
-          "#aaaab1",
-          "#cfcfd3",
-          "#f2f2f3"
+          "#1a1f26",
+          "#2e3640",
+          "#4a5563",
+          "#667282",
+          "#8791a0",
+          "#a9b1bc",
+          "#cbd0d7",
+          "#e8ebee"
         ]
       },
-      "hairline": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#e3e3e8",
+        "displayName": "Hairline Rule",
+        "canonical": "#d5dbe3",
         "tonalRamp": [
-          "#242428",
-          "#393946",
-          "#505062",
-          "#67677e",
-          "#818198",
-          "#a5a5b5",
-          "#cdcdd6",
-          "#f2f2f3"
+          "#4a5563",
+          "#69737f",
+          "#8a94a1",
+          "#a8b0bb",
+          "#c0c7d0",
+          "#d5dbe3",
+          "#e5e9ee",
+          "#f2f4f7"
         ]
       },
-      "hairline-strong": {
+      "rule-strong": {
         "role": "neutral",
-        "displayName": "Hairline Strong",
-        "canonical": "#8e8e96",
+        "displayName": "Strong Rule",
+        "canonical": "#7d8794",
         "tonalRamp": [
-          "#252527",
-          "#3d3d42",
-          "#56565d",
-          "#6f6f77",
-          "#888890",
-          "#aaaab0",
-          "#cfcfd3",
-          "#f2f2f3"
+          "#2e353d",
+          "#474f59",
+          "#5f6873",
+          "#7d8794",
+          "#99a2ad",
+          "#b4bbc4",
+          "#cfd4da",
+          "#e8ebee"
         ]
       },
-      "signal-blue": {
+      "route-cobalt": {
         "role": "primary",
-        "displayName": "Signal Blue",
-        "canonical": "#0b57d0",
+        "displayName": "Route Cobalt",
+        "canonical": "#1f4fe0",
         "tonalRamp": [
-          "#12223b",
-          "#063379",
-          "#0947aa",
-          "#0c5bda",
-          "#2575f3",
-          "#649df7",
-          "#a8c8fa",
-          "#ebf1f9"
+          "#0d2468",
+          "#12348f",
+          "#1a43c4",
+          "#1f4fe0",
+          "#5278ea",
+          "#7d9aef",
+          "#b0c3f6",
+          "#e4ebfd"
         ]
       },
-      "on-signal-blue": {
+      "route-cobalt-hover": {
+        "role": "primary",
+        "displayName": "Cobalt Hover",
+        "canonical": "#1a43c4",
+        "tonalRamp": [
+          "#0d2468",
+          "#122f8a",
+          "#1637a0",
+          "#1a43c4",
+          "#4b6cd3",
+          "#7a93df",
+          "#adbdeb",
+          "#e4ebfd"
+        ]
+      },
+      "route-cobalt-pressed": {
+        "role": "primary",
+        "displayName": "Cobalt Pressed",
+        "canonical": "#1637a0",
+        "tonalRamp": [
+          "#0a1c55",
+          "#10286f",
+          "#1637a0",
+          "#1a43c4",
+          "#4964c3",
+          "#7a8ed0",
+          "#adb9e3",
+          "#e4e8f6"
+        ]
+      },
+      "route-container": {
+        "role": "primary",
+        "displayName": "Route Container",
+        "canonical": "#e4ebfd",
+        "tonalRamp": [
+          "#0d2468",
+          "#1a43c4",
+          "#4f73e6",
+          "#86a0ee",
+          "#b0c3f6",
+          "#cbd8fa",
+          "#e4ebfd",
+          "#f4f7ff"
+        ]
+      },
+      "on-route": {
         "role": "neutral",
-        "displayName": "On Signal Blue",
+        "displayName": "On Route",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "#262626",
-          "#404040",
-          "#595959",
-          "#737373",
-          "#8c8c8c",
-          "#adadad",
-          "#d1d1d1",
-          "#f2f2f2"
+          "#2a2d31",
+          "#4d5258",
+          "#73787f",
+          "#9aa0a7",
+          "#bcc1c7",
+          "#d9dcdf",
+          "#eff0f2",
+          "#ffffff"
         ]
       },
-      "blue-container": {
-        "role": "primary",
-        "displayName": "Blue Container",
-        "canonical": "#d3e3fd",
-        "tonalRamp": [
-          "#11213b",
-          "#06327a",
-          "#0846ab",
-          "#0a5adc",
-          "#2373f5",
-          "#639cf8",
-          "#a7c7fb",
-          "#ebf1f9"
-        ]
-      },
-      "on-blue-container": {
-        "role": "primary",
-        "displayName": "On Blue Container",
-        "canonical": "#0842a0",
-        "tonalRamp": [
-          "#11213b",
-          "#063279",
-          "#0846aa",
-          "#0b5adb",
-          "#2474f4",
-          "#649cf7",
-          "#a8c7fb",
-          "#ebf1f9"
-        ]
-      },
-      "verdict-green": {
+      "ok": {
         "role": "semantic",
-        "displayName": "Verdict Green",
-        "canonical": "#146c2e",
+        "displayName": "Safety Green",
+        "canonical": "#0b6b3a",
         "tonalRamp": [
-          "#163620",
-          "#146c2e",
-          "#1c9740",
-          "#24c252",
-          "#3ddb6c",
-          "#75e696",
-          "#b2f1c4",
-          "#edf8f0"
+          "#053a1f",
+          "#0b6b3a",
+          "#1a8a52",
+          "#4fa77c",
+          "#86c4a3",
+          "#b4dcc7",
+          "#e3f4ea",
+          "#f3faf6"
         ]
       },
-      "verdict-green-bg": {
+      "ok-bg": {
         "role": "semantic",
-        "displayName": "Verdict Green Wash",
-        "canonical": "#e6f4ea",
+        "displayName": "Green Plate",
+        "canonical": "#e3f4ea",
         "tonalRamp": [
-          "#1d2f22",
-          "#275935",
-          "#377c4a",
-          "#469f60",
-          "#60b979",
-          "#8ecda0",
-          "#bfe3c9",
-          "#eff5f1"
+          "#053a1f",
+          "#0b6b3a",
+          "#2f8f5b",
+          "#6bb48c",
+          "#a2d0b9",
+          "#c6e4d4",
+          "#e3f4ea",
+          "#f3faf6"
         ]
       },
-      "verdict-amber": {
+      "warn": {
         "role": "semantic",
-        "displayName": "Verdict Amber",
+        "displayName": "Safety Amber",
         "canonical": "#8a4b00",
         "tonalRamp": [
-          "#3d280f",
-          "#804500",
-          "#b26100",
-          "#e67d00",
-          "#ff961a",
-          "#ffb45c",
-          "#ffd5a3",
-          "#faf3eb"
+          "#3d2100",
+          "#6a3a00",
+          "#8a4b00",
+          "#b06a12",
+          "#cf9250",
+          "#e3b88a",
+          "#f6dcb9",
+          "#fff1d6"
         ]
       },
-      "verdict-amber-bg": {
+      "warn-bg": {
         "role": "semantic",
-        "displayName": "Verdict Amber Wash",
-        "canonical": "#fef3e0",
+        "displayName": "Amber Plate",
+        "canonical": "#fff1d6",
         "tonalRamp": [
-          "#3c2c11",
-          "#7c5004",
-          "#ad7006",
-          "#de8f07",
-          "#f8a921",
-          "#fac261",
-          "#fcdda6",
-          "#f9f4eb"
+          "#3d2100",
+          "#8a4b00",
+          "#b8782a",
+          "#d9a363",
+          "#ecc794",
+          "#f7dfb4",
+          "#fff1d6",
+          "#fff9ec"
         ]
       },
-      "verdict-red": {
+      "bad": {
         "role": "semantic",
-        "displayName": "Verdict Red",
-        "canonical": "#b3261e",
+        "displayName": "Safety Red",
+        "canonical": "#b42318",
         "tonalRamp": [
-          "#371816",
-          "#6d1712",
-          "#99201a",
-          "#c52a21",
-          "#de433a",
-          "#e87973",
-          "#f2b4b0",
-          "#f8eded"
+          "#5c110b",
+          "#8a1a11",
+          "#b42318",
+          "#d0473b",
+          "#df786e",
+          "#eba59e",
+          "#f8d0cc",
+          "#fde7e4"
         ]
       },
-      "verdict-red-bg": {
+      "bad-bg": {
         "role": "semantic",
-        "displayName": "Verdict Red Wash",
-        "canonical": "#fce8e6",
+        "displayName": "Red Plate",
+        "canonical": "#fde7e4",
         "tonalRamp": [
-          "#381714",
-          "#72170e",
-          "#9f2013",
-          "#cd2919",
-          "#e64232",
-          "#ee796d",
-          "#f5b4ad",
-          "#f8edec"
+          "#5c110b",
+          "#b42318",
+          "#d0594f",
+          "#e58f87",
+          "#f1b4ae",
+          "#f8cfcb",
+          "#fde7e4",
+          "#fff4f2"
         ]
       }
     },
     "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Print Master in the title band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The sheet title Traveler; the only large type."
+      },
       "title": {
         "displayName": "Title",
-        "purpose": "Wordmark and card headings."
+        "purpose": "Sheet headings."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default text, buttons, inputs, table cells."
+        "purpose": "Default text, inputs, operation names, table cells, Inspector's note; tabular figures."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Field labels, chips, text buttons, table headers."
+        "purpose": "Field labels, plates, table headers, buttons."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Helper text, timings, file size."
+        "purpose": "Helper text and timings."
       },
       "data-mono": {
         "displayName": "Data Mono",
-        "purpose": "File names and order ids."
+        "purpose": "File names, order ids, operation numbers."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Operation outcome stamps only."
       }
     },
     "shadows": [
       {
-        "name": "card",
-        "value": "0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)",
-        "purpose": "Only elevation in the system; cards."
+        "name": "focus-ring",
+        "value": "0 0 0 2px #fff, 0 0 0 4px #1f4fe0",
+        "purpose": "Every focusable element."
       },
       {
-        "name": "focus-ring",
-        "value": "0 0 0 2px #ffffff, 0 0 0 4px #0b57d0",
-        "purpose": "Double focus ring on :focus-visible (gap color follows page in dark theme)."
+        "name": "stamp-double-rule",
+        "value": "inset 0 0 0 2px #fff, inset 0 0 0 3px currentColor",
+        "purpose": "Inner rule of the rubber stamp; an ink detail, not elevation."
       }
     ],
     "motion": [
       {
-        "name": "ease-standard",
+        "name": "ease",
         "value": "cubic-bezier(0.2, 0, 0, 1)",
-        "purpose": "Entrance rise (250ms, 4px)."
+        "purpose": "Shared easing for stamp landing and rise."
       },
       {
-        "name": "pulse",
-        "value": "1.2s ease-in-out infinite, opacity 1 to 0.45",
-        "purpose": "Active step dot."
+        "name": "stamp-land",
+        "value": "260ms ease: opacity 0 to 1, rotate(-3deg), scale 1.5 to 0.95 to 1",
+        "purpose": "A finished operation gets its OK stamp."
       },
       {
-        "name": "row-flash",
-        "value": "1.5s ease-out, primary-container to transparent",
-        "purpose": "Newly saved table row."
+        "name": "pm-rise",
+        "value": "200ms ease: opacity 0 to 1, translateY(4px) to 0",
+        "purpose": "Inspector's note, errors, verdict plate, not-saved note."
+      },
+      {
+        "name": "pm-working",
+        "value": "1.2s ease-in-out infinite: border-color cobalt to transparent",
+        "purpose": "Running stamp blink."
+      },
+      {
+        "name": "pm-flash",
+        "value": "1.5s ease-out: background route-container to transparent",
+        "purpose": "Newly filed table row."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all keyframe animations off; transition-duration 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
       {
         "name": "md",
         "value": "768px"
@@ -323,117 +399,136 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The single main action per screen.",
+      "description": "The one action per screen, Prepare settings.",
       "html": "<button class=\"ds-btn-primary\">Prepare settings</button>",
-      "css": ".ds-btn-primary{height:40px;padding:0 16px;border:0;border-radius:8px;background:#0b57d0;color:#fff;font:500 15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;cursor:pointer}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:active{filter:brightness(.95)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
+      "css": ".ds-btn-primary{height:40px;padding:0 20px;border:0;border-radius:4px;background:#1f4fe0;color:#fff;font:600 15px/22px Overpass,'Segoe UI',system-ui,sans-serif;cursor:pointer} .ds-btn-primary:hover{background:#1a43c4} .ds-btn-primary:active{background:#1637a0} .ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f4fe0;}"
     },
     {
       "name": "Tonal Button",
       "kind": "button",
       "refersTo": "button-tonal",
-      "description": "Secondary action such as choosing a file.",
+      "description": "Secondary action, Choose a file.",
       "html": "<button class=\"ds-btn-tonal\">Choose a file</button>",
-      "css": ".ds-btn-tonal{height:40px;padding:0 16px;border:0;border-radius:8px;background:#d3e3fd;color:#0842a0;font:500 15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;cursor:pointer}.ds-btn-tonal:hover{filter:brightness(.95)}.ds-btn-tonal:active{filter:brightness(.9)}.ds-btn-tonal:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
+      "css": ".ds-btn-tonal{height:40px;padding:0 16px;border:0;border-radius:4px;background:#e4ebfd;color:#0e2a47;font:600 15px/22px Overpass,'Segoe UI',system-ui,sans-serif;cursor:pointer} .ds-btn-tonal:hover{filter:brightness(.95)} .ds-btn-tonal:active{filter:brightness(.9)} .ds-btn-tonal:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f4fe0;}"
     },
     {
       "name": "Text Button",
       "kind": "button",
       "refersTo": "button-text",
-      "description": "Low-emphasis action such as Remove or Try again.",
+      "description": "Remove and Try again.",
       "html": "<button class=\"ds-btn-text\">Remove</button>",
-      "css": ".ds-btn-text{height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#0b57d0;font:500 13px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;cursor:pointer}.ds-btn-text:hover{background:rgba(11,87,208,.1)}.ds-btn-text:active{background:rgba(11,87,208,.15)}.ds-btn-text:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
+      "css": ".ds-btn-text{height:36px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#1f4fe0;font:600 13px/18px Overpass,'Segoe UI',system-ui,sans-serif;cursor:pointer} .ds-btn-text:hover{background:rgba(31,79,224,.1)} .ds-btn-text:active{background:rgba(31,79,224,.15)} .ds-btn-text:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f4fe0;}"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input-text",
       "description": "Material and color field.",
-      "html": "<input class=\"ds-input\" placeholder=\"e.g. black PETG\">",
-      "css": ".ds-input{height:40px;width:240px;padding:0 12px;border:1px solid #8e8e96;border-radius:8px;background:#f0f1f4;color:#1d1d1f;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}.ds-input::placeholder{color:#5e5e66}.ds-input:focus{outline:none;border:2px solid #0b57d0;padding:0 11px}.ds-input:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
-    },
-    {
-      "name": "Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "White container with the single card shadow.",
-      "html": "<section class=\"ds-card\"><h2>Job</h2></section>",
-      "css": ".ds-card{background:#fff;border:1px solid #e3e3e8;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}.ds-card h2{margin:0;font:600 17px/24px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;color:#1d1d1f}"
-    },
-    {
-      "name": "Status Chip",
-      "kind": "chip",
-      "refersTo": "chip-ok",
-      "description": "Risk or verdict, always icon plus word.",
-      "html": "<span class=\"ds-chip\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg>Low risk</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;gap:4px;border-radius:9999px;padding:2px 10px;font:500 13px/18px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;background:#e6f4ea;color:#146c2e}"
+      "html": "<label class=\"ds-label\" for=\"ds-msg\">Material and color</label><input id=\"ds-msg\" class=\"ds-input\" placeholder=\"e.g. black PETG\">",
+      "css": ".ds-label{display:block;font:600 13px/18px Overpass,'Segoe UI',system-ui,sans-serif;color:#101820} .ds-input{box-sizing:border-box;margin-top:6px;height:40px;width:100%;padding:0 12px;border:1px solid #7d8794;border-radius:4px;background:#f1f4f8;color:#101820;font:400 15px/22px Overpass,'Segoe UI',system-ui,sans-serif} .ds-input::placeholder{color:#4a5563} .ds-input:focus{outline:none;border:2px solid #1f4fe0;padding:0 11px} .ds-input:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #1f4fe0;}"
     },
     {
       "name": "Drop Zone",
       "kind": "custom",
       "refersTo": "drop-zone",
-      "description": "Empty-state upload well with dashed edge.",
-      "html": "<div class=\"ds-drop\"><p>Drop an STL, OBJ or 3MF here (up to 4 MB)</p><button class=\"ds-btn-tonal\">Choose a file</button></div>",
-      "css": ".ds-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:220px;width:320px;border:2px dashed #8e8e96;border-radius:12px;background:#f0f1f4;color:#1d1d1f;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;text-align:center;transition:background .15s,border-color .15s}.ds-drop:hover{border-color:#0b57d0;background:rgba(11,87,208,.1)}.ds-drop p{margin:0}.ds-btn-tonal{height:40px;padding:0 16px;border:0;border-radius:8px;background:#d3e3fd;color:#0842a0;font:500 15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}"
+      "description": "Empty intake well: dashed border, upload icon, instruction, tonal button.",
+      "html": "<div class=\"ds-drop\"><span class=\"ds-drop-icon\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 16V4\"/><path d=\"m7 9 5-5 5 5\"/><path d=\"M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3\"/></svg></span><p>Drop an STL, OBJ or 3MF here (up to 4&nbsp;MB)</p><button class=\"ds-drop-btn\">Choose a file</button></div>",
+      "css": ".ds-drop{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:200px;padding:0 16px;text-align:center;border:2px dashed #7d8794;border-radius:4px;background:#f1f4f8;font:400 15px/22px Overpass,'Segoe UI',system-ui,sans-serif;color:#101820} .ds-drop p{margin:0} .ds-drop-icon{color:#1f4fe0;display:inline-flex} .ds-drop:hover{border-color:#1f4fe0;background:#e4ebfd} .ds-drop-btn{height:40px;padding:0 16px;border:0;border-radius:4px;background:#e4ebfd;color:#0e2a47;font:600 15px/22px inherit;cursor:pointer} .ds-drop-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #1f4fe0;}"
     },
     {
-      "name": "Step Timeline",
+      "name": "Operation Row, Done",
       "kind": "custom",
-      "refersTo": "card",
-      "description": "Four-step progress rail driven by stream events.",
-      "html": "<ol class=\"ds-steps\"><li class=\"done\"><i></i>Measure<span>3 s</span></li><li class=\"active\"><b></b>Read<span>working</span></li><li class=\"pending\"><u></u>Choose settings</li></ol>",
-      "css": ".ds-steps{list-style:none;margin:0;padding:0;width:280px;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;color:#1d1d1f}.ds-steps li{display:flex;align-items:center;gap:12px;padding-bottom:20px}.ds-steps span{margin-left:auto;font-size:12px;color:#5e5e66}.ds-steps i{width:12px;height:12px;border-radius:50%;background:#0b57d0}.ds-steps b{width:12px;height:12px;border-radius:50%;background:#0b57d0;animation:ds-p 1.2s ease-in-out infinite}.ds-steps u{width:8px;height:8px;border-radius:50%;border:2px solid #5e5e66}.ds-steps .pending{color:#5e5e66}@keyframes ds-p{50%{opacity:.45}}"
+      "refersTo": "operation-row",
+      "description": "A traveler operation: number, name, owner, elapsed time and OK stamp.",
+      "html": "<div class=\"ds-op\"><span class=\"ds-op-no\">10</span><span class=\"ds-op-name\">Measure</span><span class=\"ds-op-who\">Code</span><span class=\"ds-op-end\"><span class=\"ds-op-time\">1 s</span><span class=\"ds-stamp\" style=\"color:#1f4fe0\">OK</span></span></div>",
+      "css": ".ds-op{display:grid;grid-template-columns:2.5rem 1fr 9rem 7.5rem;align-items:center;column-gap:12px;padding:12px 4px;border-top:1px solid #d5dbe3;border-bottom:1px solid #d5dbe3;background:#fff;font:400 15px/22px Overpass,'Segoe UI',system-ui,sans-serif;color:#101820} .ds-op-no{font:600 13px 'Overpass Mono',ui-monospace,monospace;color:#4a5563} .ds-op-name{font-weight:700} .ds-op-who{font-size:13px;color:#4a5563} .ds-op-end{display:flex;justify-content:flex-end;align-items:center;gap:8px} .ds-op-time{font:400 12px 'Overpass Mono',ui-monospace,monospace;color:#4a5563} .ds-stamp{display:inline-flex;align-items:center;border:2px solid currentColor;border-radius:3px;padding:3px 10px;font:800 15px/20px 'Overpass Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px currentColor;transform:rotate(-3deg);background:#fff}"
     },
     {
-      "name": "Error Alert",
+      "name": "Rubber Stamp",
       "kind": "custom",
-      "refersTo": "alert-error",
-      "description": "Red-wash panel for run failures.",
-      "html": "<div class=\"ds-alert\" role=\"alert\"><p>The connection ended before the run finished. Try again.</p></div>",
-      "css": ".ds-alert{padding:16px;border-radius:12px;background:#fce8e6;color:#b3261e;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}.ds-alert p{margin:0}"
+      "refersTo": "stamp-ok",
+      "description": "Signature device: tilted, double-ruled mono stamp marking an operation outcome.",
+      "html": "<span class=\"ds-stamp\" style=\"color:#1f4fe0\">OK</span> <span class=\"ds-stamp\" style=\"color:#b42318\">Stopped</span> <span class=\"ds-stamp\" style=\"color:#8a4b00\">Not saved</span>",
+      "css": ".ds-stamp{display:inline-flex;align-items:center;border:2px solid currentColor;border-radius:3px;padding:3px 10px;font:800 15px/20px 'Overpass Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px currentColor;transform:rotate(-3deg);background:#fff} .ds-stamp{margin-right:12px}"
+    },
+    {
+      "name": "Plate Printable",
+      "kind": "chip",
+      "refersTo": "plate-ok",
+      "description": "Verdict or risk plate: icon plus word in a 4px rectangle.",
+      "html": "<span class=\"ds-plate ds-plate-ok\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 3 3 5-6\"/></svg>Printable</span>",
+      "css": ".ds-plate{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:2px 8px;font:600 13px/18px Overpass,'Segoe UI',system-ui,sans-serif;white-space:nowrap} .ds-plate-ok{background:#e3f4ea;color:#0b6b3a}"
+    },
+    {
+      "name": "Plate With warnings",
+      "kind": "chip",
+      "refersTo": "plate-warn",
+      "description": "Verdict or risk plate: icon plus word in a 4px rectangle.",
+      "html": "<span class=\"ds-plate ds-plate-warn\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4 3 20h18L12 4Z\"/><path d=\"M12 10v4\"/><path d=\"M12 17.5v.01\"/></svg>With warnings</span>",
+      "css": ".ds-plate{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:2px 8px;font:600 13px/18px Overpass,'Segoe UI',system-ui,sans-serif;white-space:nowrap} .ds-plate-warn{background:#fff1d6;color:#8a4b00}"
+    },
+    {
+      "name": "Plate Rejected",
+      "kind": "chip",
+      "refersTo": "plate-bad",
+      "description": "Verdict or risk plate: icon plus word in a 4px rectangle.",
+      "html": "<span class=\"ds-plate ds-plate-bad\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7L8.5 3Z\"/><path d=\"M8 12h8\"/></svg>Rejected</span>",
+      "css": ".ds-plate{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:2px 8px;font:600 13px/18px Overpass,'Segoe UI',system-ui,sans-serif;white-space:nowrap} .ds-plate-bad{background:#fde7e4;color:#b42318}"
+    },
+    {
+      "name": "Sheet with Title Band",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "White ruled sheet with the 3px navy top edge, and the navy table header.",
+      "html": "<section class=\"ds-sheet\"><h2>Traveler</h2><p>No. <b>ORD-MXJ02650IQ1</b> / ui-cube.stl</p></section><div class=\"ds-thead\">Order &nbsp; File &nbsp; Material</div>",
+      "css": ".ds-sheet{box-sizing:border-box;padding:20px;background:#fff;border:1px solid #7d8794;border-top:3px solid #0e2a47;border-radius:4px;font:400 15px/22px Overpass,'Segoe UI',system-ui,sans-serif;color:#101820} .ds-sheet h2{margin:0;font:800 24px/32px Overpass,'Segoe UI',system-ui,sans-serif;letter-spacing:-.025em} .ds-sheet p{margin:2px 0 0;font-size:13px;color:#4a5563} .ds-sheet b{font:600 13px 'Overpass Mono',ui-monospace,monospace;color:#101820} .ds-thead{margin-top:12px;height:40px;display:flex;align-items:center;padding:0 10px;background:#0e2a47;color:#fff;font:600 13px Overpass,'Segoe UI',system-ui,sans-serif}"
     }
   ],
   "narrative": {
-    "northStar": "The Shop-Floor Console",
-    "overview": "Print Master is an Operate-mode tool: an operator drops a model file, watches four honest steps advance, reads a short reply, and checks a saved row. The surface is a soft grey page carrying white cards, set in each platform's own system typeface, with one blue accent. The client's brief was Apple, Google and Microsoft collaborating on one product, and the build reads that as a single system: Apple's restraint and spacing, Material's tonal color roles and state layers, Fluent's layered card shadow and double focus ring.\n\nNumbers come from code and the screen says so by showing them: tabular figures, monospaced file names and order ids, a table of real saved rows. The AI is presented as a job runner with a log, never as a conversation. It supports a light theme by default (bright desk and projector use) with a full dark token set under `prefers-color-scheme`.\n\nIt rejects chatbot furniture (bubbles, avatars, typing dots), decorative color, and sample data.",
+    "northStar": "The Job Traveler",
+    "overview": "Print Master is an Operate-mode tool built as a shop traveler, the routing sheet that rides with a part through a factory. A run is a sheet with four numbered operations (10 Measure, 20 Read, 30 Choose settings, 40 Save), each naming who does the work (Code, Reader agent, Settings agent, Database). When an operation finishes it gets a rubber stamp. The finished row is filed in a ruled table of travelers below. The ground is a cool platform grey, the sheets are white and ruled, and a navy title band carries the wordmark like a sign over a workstation. The brief asked for Apple, Google and Microsoft fused as one system; the build reads that as quiet platform-neutral chrome (4 px plates, tonal containers, a double-ring focus) with the stamp as the one expressive device.\n\nThe stamp is the only place the interface performs. It is a mono, uppercase, double-ruled box in cobalt ink with a slightly displaced edge, tilted 3 degrees, and it lands with a small overshoot in 260 ms. Everything else is still and ruled. Numbers come from code and the screen shows it: tabular figures everywhere, Overpass Mono for file names, order ids and operation numbers, and a real table of saved rows.\n\nIt supports a light theme only, by design: a bright shop floor and a desk under overhead light. It rejects chatbot furniture (bubbles, avatars, typing dots), the grey page with a dot timeline, decorative color, and sample data.",
     "keyCharacteristics": [
-      "One accent (signal blue); green, amber and red are reserved for risk and verdict.",
-      "System font stack, no webfonts, tabular figures everywhere.",
-      "Flat grey page, white cards, one soft two-layer shadow.",
-      "Status is always icon plus word, never color alone.",
-      "Motion is short (150 to 250 ms) and fully off under reduced motion."
+      "Cool grey ground, white ruled sheets with a 3 px navy top edge, navy title band and table header.",
+      "One action ink, cobalt, used for the primary button, the OK stamp, icons and focus; green, amber and red are for verdicts and failures only.",
+      "Overpass and Overpass Mono, tabular figures on the body.",
+      "4 px plates and sheets; flat, no drop shadows.",
+      "Status is always shape plus word, never color alone.",
+      "Motion is short (150 to 260 ms) and fully off under reduced motion."
     ],
     "rules": [
       {
-        "name": "The One Accent Rule",
-        "body": "Blue is the only brand color. Green, amber and red mean risk or verdict and nothing else.",
+        "name": "The Cobalt Ink Rule",
+        "body": "Cobalt is the only action and stamp ink. Green, amber and red mean risk, verdict or failure and nothing else.",
         "section": "colors"
       },
       {
-        "name": "The Icon Plus Word Rule",
-        "body": "A semantic color never carries meaning alone; every chip pairs a stroke icon with a word (\"Low risk\", \"Rejected\").",
+        "name": "The Shape Plus Word Rule",
+        "body": "A semantic color never carries meaning alone; every plate pairs a stroke icon (circle-check, triangle, octagon) with a word, and every failure stamp is a word.",
         "section": "colors"
       },
       {
-        "name": "The Single Lift Rule",
-        "body": "Only cards lift. Wells, chips, buttons and alerts stay flat and are separated by tint or hairline.",
+        "name": "The Flat Sheet Rule",
+        "body": "Sheets, plates, buttons and alerts never cast a shadow. Separate with tint, rule or the navy edge.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep Signal Blue (#0b57d0) as the only accent and use green, amber and red solely for risk and verdict.",
-      "**Do** pair every status color with an icon and a word.",
-      "**Do** use the system font stack with tabular figures; set file names and ids in the mono stack.",
-      "**Do** keep the 8 px control radius, 12 px container radius and the single card shadow.",
-      "**Do** drive progress from real stream events and keep motion between 150 and 250 ms, off under `prefers-reduced-motion`.",
-      "**Do** show the focus ring (2 px white gap plus 2 px blue) on every focusable element, in both themes.",
-      "**Do** give empty, loading and error states a designed treatment that says what to do next."
+      "**Do** keep Route Cobalt (#1f4fe0) as the only action and stamp ink, and use green, amber and red solely for verdicts, risk and failure.",
+      "**Do** pair every status color with a stroke icon and a word.",
+      "**Do** set operation numbers, order ids, file names, sizes and timings in Overpass Mono; keep tabular figures on the body.",
+      "**Do** keep the 4 px radius on every sheet, plate, button and input, and the 3 px navy top edge on sheets.",
+      "**Do** drive the stamps from real stream events; the OK stamp lands only when its operation actually finished.",
+      "**Do** keep motion between 150 and 260 ms and off under `prefers-reduced-motion`.",
+      "**Do** show the focus ring (2 px white gap plus 2 px cobalt) on every focusable element.",
+      "**Do** give empty, loading, error and not-saved states a designed treatment that says what to do next."
     ],
     "donts": [
       "**Don't** use chat bubbles, avatars, typing indicators or any conversational chrome for the AI.",
-      "**Don't** add sample or placeholder data to the table.",
-      "**Don't** introduce a second brand color, gradients, or shadows on anything but cards.",
-      "**Don't** add webfonts or a display face; the platform-native face is the concept.",
-      "**Don't** rely on color alone to carry risk or verdict."
+      "**Don't** add sample or placeholder data to the filed table.",
+      "**Don't** introduce a second action color, gradients, or drop shadows.",
+      "**Don't** stamp anything that is not an operation outcome; the stamp is not decoration.",
+      "**Don't** rely on color alone to carry risk, verdict or failure.",
+      "**Don't** add a dark theme without redesigning the navy band, ground and ink; the world is a lit shop floor."
     ]
   }
 }
