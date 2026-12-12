@@ -62,4 +62,14 @@ describe('handleExport', () => {
     const tris = parse3mf(Buffer.from(await r.arrayBuffer()));
     expect(tris).toHaveLength(12);
   });
+  it('413 with a readable message when the 3MF would be too large to send', async () => {
+    const r = await handleExport(form({ orderId: 'ORD-X1', file: cube() }), store(row), { maxResponseBytes: 100 });
+    expect(r.status).toBe(413);
+    expect(await msg(r)).toMatch(/too large to download/i);
+  });
+  it('400 when the model has no printable triangles', async () => {
+    const tiny = 'solid c\nfacet normal 0 0 0\nouter loop\nvertex 0 0 0\nvertex 0.0000001 0 0\nvertex 0 0.0000001 0\nendloop\nendfacet\nendsolid c\n';
+    const r = await handleExport(form({ orderId: 'ORD-X1', file: new File([tiny], 'tiny.stl') }), store(row));
+    expect(r.status).toBe(400);
+  });
 });

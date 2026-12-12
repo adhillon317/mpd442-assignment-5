@@ -90,7 +90,7 @@ export default function PrintMaster() {
 
   function choose(f: File | null | undefined) {
     if (!f) return;
-    setError(''); setReply('');
+    setError(''); setReply(''); setNewest(''); setNotSaved(false); setExportError('');
     setSteps(['pending', 'pending', 'pending', 'pending']); setTimes([null, null, null, null]);
     if (!/\.(stl|obj|3mf)$/i.test(f.name)) { setFile(null); setError('That file type is not supported. Choose an STL, OBJ or 3MF file.'); return; }
     if (f.size > MAX_BYTES) { setFile(null); setError(`File is ${fmtSize(f.size)}, over the 4 MB limit. Export the model with fewer triangles and try again.`); return; }
@@ -120,7 +120,7 @@ export default function PrintMaster() {
       const url = URL.createObjectURL(await res.blob());
       const a = document.createElement('a'); a.href = url; a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
       setLive('3MF downloaded.');
     } catch (e) {
       setExportError(e instanceof Error ? e.message : 'The download failed.');

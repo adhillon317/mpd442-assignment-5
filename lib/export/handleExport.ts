@@ -7,6 +7,8 @@ import { build3mf, exportFileName, type ExportRow } from './build3mf';
 export interface ExportStore { byOrderId(id: string): Promise<ExportRow | null> }
 
 const MAX_BYTES = 4 * 1024 * 1024;
+/** Vercel caps a buffered function response at 4.5 MB; stay under it. */
+export const MAX_RESPONSE_BYTES = 4.4 * 1024 * 1024;
 const SUPPORTED = 'Upload an STL, OBJ or 3MF file.';
 const json = (status: number, message: string) => Response.json({ message }, { status });
 
@@ -24,7 +26,7 @@ export function trisFromUpload(buf: Buffer, fileName: string): Tri[] {
 }
 
 /** POST /api/export: same model + saved order id in, portable 3MF out. No AI call. */
-export async function handleExport(form: FormData, store: ExportStore): Promise<Response> {
+export async function handleExport(form: FormData, store: ExportStore, opts: { maxResponseBytes?: number } = {}): Promise<Response> {
   const orderId = form.get('orderId');
   const file = form.get('file');
   if (typeof orderId !== 'string' || !orderId.trim()) return json(400, 'Missing order id.');
@@ -47,7 +49,14 @@ export async function handleExport(form: FormData, store: ExportStore): Promise<
     return json(400, e instanceof Error ? e.message : 'The file could not be read.');
   }
 
-  const body = build3mf(tris, row);
+  let body: Uint8Array;
+  try {
+    body = build3mf(tris, row);
+  } catch (e) {
+    return json(400, e instanceof Error ? e.message : 'The model could not be written.');
+  }
+  if (body.byteLength > (opts.maxResponseBytes ?? MAX_RESPONSE_BYTES))
+    return json(413, 'This model is too large to download as one 3MF (over 4.4 MB once written). Export a lighter version of the model and try again.');
   return new Response(body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) as ArrayBuffer, {
     status: 200,
     headers: {

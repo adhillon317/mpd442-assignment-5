@@ -8,8 +8,10 @@ export interface ExportRow {
   orientation: string; risk: string; reader_verdict: string; notes: string; created_at?: string;
 }
 
+// XML 1.0 forbids most C0 controls and U+FFFE/U+FFFF; drop them before escaping.
+const XML_INVALID = /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
 const esc = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  s.replace(XML_INVALID, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
 /** Human-readable settings, exactly as saved. Also used as the 3MF Description source. */
 export function settingsSheet(r: ExportRow): string {
@@ -69,6 +71,7 @@ function modelXml(tris: Tri[], r: ExportRow): string {
     });
     if (idx[0] !== idx[1] && idx[1] !== idx[2] && idx[0] !== idx[2]) faces.push(`<triangle v1="${idx[0]}" v2="${idx[1]}" v3="${idx[2]}"/>`);
   }
+  if (!faces.length) throw new Error('The model has no printable triangles left after welding its vertices.');
   const desc = `${r.material}, ${r.color}; layer ${r.layer_height}; infill ${r.infill}; walls ${r.walls}; temps ${r.temps}; speed ${r.speed}; supports ${r.supports ? 'yes' : 'no'}; notes ${r.notes || '-'}`;
   const date = (r.created_at ?? new Date().toISOString()).slice(0, 10);
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -102,7 +105,7 @@ export function build3mf(tris: Tri[], row: ExportRow): Uint8Array {
     '[Content_Types].xml': strToU8(CONTENT_TYPES),
     '_rels/.rels': strToU8(RELS),
     '3D/3dmodel.model': strToU8(modelXml(tris, row)),
-    'Metadata/Print settings.txt': strToU8(settingsSheet(row)),
+    'Metadata/print_settings.txt': strToU8(settingsSheet(row)),
   }, { level: 6 });
 }
 

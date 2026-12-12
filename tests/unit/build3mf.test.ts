@@ -19,7 +19,7 @@ const bounds = (tris: ReturnType<typeof parse3mf>) => {
 describe('build3mf', () => {
   it('writes exactly the four core parts', () => {
     const parts = unzipSync(build3mf(cubeTris(20), row));
-    expect(Object.keys(parts).sort()).toEqual(['3D/3dmodel.model', 'Metadata/Print settings.txt', '[Content_Types].xml', '_rels/.rels'].sort());
+    expect(Object.keys(parts).sort()).toEqual(['3D/3dmodel.model', 'Metadata/print_settings.txt', '[Content_Types].xml', '_rels/.rels'].sort());
   });
 
   it('re-parses with our own reader to the same cube', () => {
@@ -51,7 +51,7 @@ describe('build3mf', () => {
     for (const v of ['ORD-X1', 'cube.stl', 'PETG', 'black', '20 x 20 x 20', '0.2 mm', '20% gyroid', '3 walls (1.2 mm)', '240/80', '120 mm/s', 'Supports: Yes', 'flat on the largest face', 'PRINTABLE', 'a & b < "c"'])
       expect(sheet).toContain(v);
     expect(sheet).toContain('Print Master does not slice');
-    expect(strFromU8(unzipSync(build3mf(cubeTris(20), row))['Metadata/Print settings.txt'])).toBe(sheet);
+    expect(strFromU8(unzipSync(build3mf(cubeTris(20), row))['Metadata/print_settings.txt'])).toBe(sheet);
   });
 });
 
@@ -60,5 +60,16 @@ describe('exportFileName', () => {
     expect(exportFileName('My Vase (5).3mf', 'ORD-X1')).toBe('My_Vase_5-ORD-X1.3mf');
     expect(exportFileName('cube.stl', 'ORD-X1')).toBe('cube-ORD-X1.3mf');
     expect(exportFileName('../.stl', 'ORD-X1')).toBe('model-ORD-X1.3mf');
+  });
+});
+
+describe('build3mf review fixes', () => {
+  it('drops characters XML 1.0 forbids from metadata', () => {
+    const model = strFromU8(unzipSync(build3mf(cubeTris(20), { ...row, file: 'a\u001Bb.stl', notes: 'bad\u0007bell \uFFFF' }))['3D/3dmodel.model']);
+    expect(model).not.toMatch(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/);
+    expect(model).toContain('<metadata name="Title">ab.stl</metadata>');
+  });
+  it('refuses a mesh with no triangles left after welding', () => {
+    expect(() => build3mf([[[0, 0, 0], [1e-7, 0, 0], [0, 1e-7, 0]]], row)).toThrow(/no printable triangles/i);
   });
 });
