@@ -54,6 +54,7 @@ export default function PrintMaster() {
   const [error, setError] = useState('');
   const [rows, setRows] = useState<Row[] | null>(null);
   const [rowsError, setRowsError] = useState('');
+  const [broke, setBroke] = useState(false);
   const [newest, setNewest] = useState('');
   const input = useRef<HTMLInputElement>(null);
   const t0 = useRef<number[]>([0, 0, 0, 0]);
@@ -126,7 +127,8 @@ export default function PrintMaster() {
             let id = ''; try { id = JSON.parse(e.data).orderId ?? ''; } catch { /* ignore */ }
             loadRows(saved ? id : undefined);
           } else if (e.event === 'error') {
-            let m = e.data; try { m = JSON.parse(e.data).message ?? m; } catch { /* plain text */ }
+            let m = e.data;
+            try { const j = JSON.parse(e.data); m = j.message ?? m; if (j.code === 'out_of_money') setBroke(true); } catch { /* plain text */ }
             throw new Error(m);
           }
         }
@@ -147,7 +149,14 @@ export default function PrintMaster() {
       </header>
       <h1 className="sr-only">Print Master</h1>
 
-      <div className="mt-2 grid gap-6 md:grid-cols-12">
+      {broke && (
+        <div role="alert" className="card pm-rise mx-auto mt-10 max-w-xl p-8 text-center">
+          <h2 className="text-[28px] font-semibold leading-[34px]">We ran out of money</h2>
+          <p className="mt-3 text-[15px] text-ink-2">Print Master is switched off until more budget is added. Your earlier saved settings are still below.</p>
+        </div>
+      )}
+
+      <div className={`mt-2 grid gap-6 md:grid-cols-12 ${broke ? 'hidden' : ''}`}>
         <section className="card p-5 md:col-span-5" aria-labelledby="job-h">
           <h2 id="job-h" className="text-[17px] font-semibold leading-6">Job</h2>
           {file ? (

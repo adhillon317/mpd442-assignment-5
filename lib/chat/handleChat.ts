@@ -6,6 +6,7 @@ import { settingsTool } from '@/lib/tools/settings';
 import { saveSettingsTool, type SettingsStore } from '@/lib/tools/saveSettings';
 import type { AgentRunner, RequestContext } from '@/lib/tools/context';
 import { applyDefaults, sanitizeFileName } from '@/lib/tools/validate';
+import { isOutOfMoney } from './outOfMoney';
 
 export type SseEvent = { event: 'progress' | 'message' | 'done' | 'error'; data: string };
 export interface ChatDeps { client: ClaudeClientLike; config: AgentsConfig; store: SettingsStore }
@@ -17,7 +18,13 @@ const MAIN_BUDGET_CENTS = 50;
 const HELPER_MAX_MS = 60_000;
 
 const PROGRESS: Record<string, string> = { reader: 'Reading your model...', settings: 'Choosing print settings...', save_settings: 'Saving your settings...' };
-const err = (message: string, status?: number): SseEvent => ({ event: 'error', data: JSON.stringify({ message, ...(status ? { status } : {}) }) });
+const err = (message: string, status?: number, code?: string): SseEvent => ({ event: 'error', data: JSON.stringify({ message, ...(status ? { status } : {}), ...(code ? { code } : {}) }) });
+
+const OUT_OF_MONEY = 'We ran out of money. Print Master is switched off until more budget is added.';
+// Once the API says the budget is gone, stop calling it (per server instance, until it restarts).
+let outOfMoney = false;
+export function resetSpendLatch(): void { outOfMoney = false; }
+const moneyErr = (): SseEvent => err(OUT_OF_MONEY, 402, 'out_of_money');
 
 /** Handle one chat request and stream events. Never throws: failures become `error` events. */
 export async function* handleChat(form: FormData, deps: ChatDeps): AsyncGenerator<SseEvent> {
@@ -26,6 +33,7 @@ export async function* handleChat(form: FormData, deps: ChatDeps): AsyncGenerato
   let wake: (() => void) | null = null;
   const push = (e: SseEvent) => { queue.push(e); wake?.(); };
 
+  if (outOfMoney) { yield moneyErr(); return; }
   try {
     const file = form.get('file');
     const message = String(form.get('message') ?? '').slice(0, 2000);
@@ -80,7 +88,7 @@ export async function* handleChat(form: FormData, deps: ChatDeps): AsyncGenerato
           push({ event: 'done', data: JSON.stringify({ orderId, saved: ctx.saved, stopReason: r.stopReason }) });
         } else push(err(`The assistant stopped early (${r.stopReason}).`));
       },
-      (e) => push(err(e instanceof Error ? e.message : String(e))),
+      (e) => { if (isOutOfMoney(e)) { outOfMoney = true; push(moneyErr()); } else push(err(e instanceof Error ? e.message : String(e))); },
     ).finally(() => { queue.push({ event: 'done', data: '__end__' }); wake?.(); });
 
     push({ event: 'progress', data: hasFile ? 'Measuring your model...' : 'Reading your message...' });
@@ -92,6 +100,6 @@ export async function* handleChat(form: FormData, deps: ChatDeps): AsyncGenerato
     }
     await main;
   } catch (e) {
-    yield err(e instanceof Error ? e.message : String(e));
+    if (isOutOfMoney(e)) { outOfMoney = true; yield moneyErr(); } else yield err(e instanceof Error ? e.message : String(e));
   }
 }

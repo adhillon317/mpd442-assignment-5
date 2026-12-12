@@ -21,3 +21,8 @@ Reviewed `main` at 5df07e8, read-only. Tests and lint were green before the revi
 - **Public settings table** shows every saved row's file name and agent-written text (escaped, no XSS).
 - **`sessionId`** is stored but does not continue a managed session; each request starts fresh.
 - **Raw error messages** from the database or SDK can reach the browser.
+
+## Out of money (added at Azad's request)
+When the Claude API says the account is out of money (HTTP 402, or a 400/403/429 whose message mentions credits, usage or spend limits, budget or billing), the chat route sends an error event with `code: out_of_money`. The server instance then stops calling Claude and answers every request the same way. The page replaces the form with "We ran out of money". Saved rows stay visible.
+
+Limits: the stop is per server instance and resets when the instance restarts, and the error shapes are matched by message because the exact spend-cap error could not be triggered live. The per-session managed-agent budget (50 cents) is separate and is not treated as out of money.
