@@ -11,3 +11,4 @@ export const IconBlock = (): ReactElement => (<svg {...base}><circle cx="12" cy=
 export const IconList = (): ReactElement => (<svg {...base} width={28} height={28}><path d="M8 6h12M8 12h12M8 18h12" /><path d="M4 6h.01M4 12h.01M4 18h.01" /></svg>);
 export const IconOctagon = (): ReactElement => (<svg {...base}><path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7L8.5 3Z" /><path d="M8 12h8" /></svg>);
 export const IconCircleCheck = (): ReactElement => (<svg {...base}><circle cx="12" cy="12" r="9" /><path d="m8 12.5 3 3 5-6" /></svg>);
+export const IconDownload = (): ReactElement => (<svg {...base}><path d="M12 4v12" /><path d="m7 11 5 5 5-5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>);
