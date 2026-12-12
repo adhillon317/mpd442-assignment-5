@@ -285,23 +285,22 @@ export default function PrintMaster() {
                 <table className="w-full text-left text-[15px]">
                   <thead>
                     <tr className="bg-sign text-[13px] font-semibold text-white">
-                      {['Order', 'File', 'Material', 'Color', 'Size (mm)', 'Layer', 'Infill', 'Walls', 'Supports', 'Risk', 'Verdict'].map((h) => <th key={h} scope="col" className="h-10 whitespace-nowrap px-3">{h}</th>)}
+                      {['Order', 'File', 'Material', 'Size (mm)', 'Layer', 'Infill', 'Walls', 'Supports', 'Risk', 'Verdict'].map((h) => <th key={h} scope="col" className="h-10 whitespace-nowrap px-2.5">{h}</th>)}
                     </tr>
                   </thead>
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.order_id} className={`border-b border-rule last:border-0 ${r.order_id === newest ? 'pm-flash' : ''}`}>
-                        <td className="h-11 whitespace-nowrap px-3 font-mono text-[13px] font-semibold">{r.order_id}</td>
+                        <td className="h-11 whitespace-nowrap px-2.5 font-mono text-[13px] font-semibold">{r.order_id}</td>
                         <td className="max-w-[180px] truncate px-3 font-mono text-[13px]" title={r.file}>{r.file}</td>
-                        <td className="px-3">{r.material}</td>
-                        <td className="px-3">{r.color}</td>
-                        <td className="whitespace-nowrap px-3">{r.size_mm}</td>
-                        <td className="whitespace-nowrap px-3">{r.layer_height}</td>
-                        <td className="whitespace-nowrap px-3">{r.infill}</td>
-                        <td className="px-3">{r.walls}</td>
-                        <td className="px-3">{r.supports ? 'Yes' : 'No'}</td>
-                        <td className="px-3">{riskPlate(r.risk)}</td>
-                        <td className="px-3">{verdictPlate(r.reader_verdict)}</td>
+                        <td className="whitespace-nowrap px-2.5">{r.material}, {r.color}</td>
+                        <td className="whitespace-nowrap px-2.5">{r.size_mm}</td>
+                        <td className="whitespace-nowrap px-2.5">{r.layer_height}</td>
+                        <td className="max-w-[150px] truncate px-2.5" title={r.infill}>{r.infill}</td>
+                        <td className="max-w-[170px] truncate px-2.5" title={r.walls}>{r.walls}</td>
+                        <td className="px-2.5">{r.supports ? 'Yes' : 'No'}</td>
+                        <td className="px-2.5">{riskPlate(r.risk)}</td>
+                        <td className="px-2.5">{verdictPlate(r.reader_verdict)}</td>
                       </tr>
                     ))}
                   </tbody>
