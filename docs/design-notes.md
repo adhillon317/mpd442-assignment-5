@@ -1,38 +1,35 @@
 # Front-end design notes
 
-Built after every back-end task was committed and green, as the assignment requires. Designed with the Impeccable skill in **Operate** mode (a tool the operator completes a task in, not a landing page).
+Built after every back-end task was committed and green, as the assignment requires. Designed with the Impeccable skill in **Operate** mode (a tool the operator completes a task in, not a landing page). This is the second design: the first (grey page, blue accent) was judged too plain and generic, with an unclear progress panel, so it was replaced from scratch. The old look is kept only in git history.
 
 ## Who it is for
 A print-farm operator at a desk or on the shop floor who holds a model file and needs to know quickly: can it print on a 256 mm printer, and with which settings. The instructor demo is the second audience. See `PRODUCT.md`.
 
-## The brief
-The client asked for a look "as if Apple, Google and Microsoft collabed on a product." I read that as one system, not three looks stitched together:
+## The idea: a job traveler
+In a shop, a traveler is the routing sheet that rides with a job while each operation is signed off. Print Master is exactly that: four operations (10 Measure by code, 20 Read by the Reader agent, 30 Choose settings by the Settings agent, 40 Save to the database), each stamped as it finishes. That makes "who did what" visible, which was the weak point of the first design's progress panel.
 
-| Borrowed from | What we took |
-|---|---|
-| Apple | Restraint, a soft grey page with white cards, SF/system type, generous spacing |
-| Google (Material 3) | Tonal color roles (primary, primary-container), state layers (hover 8%, pressed 12%, drag-over tint), a text-only tertiary button |
-| Microsoft (Fluent) | Two-layer card shadow, the double focus ring (white gap plus blue ring), a connected progress rail |
-
-Fable was asked for the direction first but was unavailable (it needs usage credits), so the direction came from an Opus design advisor, then I applied it. No comps or decision tournament were produced: Operate is code-led.
+The brief was "as if Apple, Google and Microsoft collabed on a product." Borrowed traits: Google's tonal container for the running row and secondary button, Microsoft's 4 px plates, navy title band and double focus ring, Apple's restraint and a large-title step on the sheet heading. Impeccable chose the direction (seed `b277be9db758d251`); an Opus design advisor shaped it. Fable was unavailable (needs usage credits).
 
 ## Decisions
-- **Light theme by default**, with `prefers-color-scheme: dark` tokens. Desk and shop lighting, projector demo.
-- **One accent** (blue `#0B57D0`). Green, amber and red mean risk and verdict only, always with an icon and a word, never color alone.
-- **Type:** the system stack (`-apple-system`, Segoe UI Variable, Roboto). That is the literal collab: each platform shows its own native face, with no webfont and no layout shift. Numbers use tabular figures.
-- **Layout:** header, then Job (5 columns) beside Run (7 columns), then the Recent settings table. On a phone it becomes one column with a sticky 48 px primary button, and table rows turn into cards.
-- **Signature interaction:** the drop zone becomes a file chip, and the Run card's four-step timeline (Measure, Read, Choose settings, Save) advances from the real SSE `progress` events. The reply fades in under it. The new table row flashes for 1.5 s.
-- **Motion:** 150 to 250 ms, ease-out, and none of it under `prefers-reduced-motion`. A polite live region announces each step.
-- **No chatbot UI.** No bubbles, avatars or typing dots. It is a job runner with a log.
+- **Light only.** Bright shop floor and projector demo. One cobalt (`#1f4fe0`) for action and stamps. Green, amber and red mean verdict and failure only, always with an icon and a word.
+- **Type:** Overpass for text, Overpass Mono for ids, file names, operation numbers and the stamp. Tabular figures.
+- **Shape:** 4 px everywhere, flat, a 3 px navy top rule on each sheet, no blurred shadows.
+- **Stamp:** a tilted double-ruled box with an ink-displaced edge (SVG turbulence filter). OK, Running, Stopped and Not saved are the four states. Running keeps its label at full ink and pulses only its border.
+- **Sheet head:** "Traveler", then `No. <order id or pending> / file / date`, and once the row is saved, the verdict plate taken from that row.
+- **Honest save state:** step 40 is stamped OK only when the server says `saved: true`; otherwise "Not saved" with a recovery sentence.
+- **Out of money:** the form is replaced by a navy "Print Master is out of service / We ran out of money" panel when the server answers with code `out_of_money`. Earlier rows stay visible.
+- **Mobile:** one column, sticky primary button, the Traveler scrolls into view when a run starts, table rows become ruled blocks.
+- **Motion:** 200 to 260 ms stamp landing, none under `prefers-reduced-motion`. A polite live region announces each step.
+- **No chatbot UI.** No bubbles or typing dots.
 
 ## Wiring (all real, no sample data)
-- `POST /api/chat` with `file`, `message`, `sessionId`. `lib/client/sse.ts` parses the stream (unit-tested: split frames, JSON string payloads, malformed frames).
-- `GET /api/settings` fills the table. Empty, loading and error states are all designed.
-- The session id lives in `localStorage`, wrapped in try/catch.
-- Client-side checks before upload: file type (.stl, .obj, .3mf) and the 4 MB limit, with a message that says what to do. The server enforces the same limits.
+- `POST /api/chat` with `file`, `message`, `sessionId`; `lib/client/sse.ts` parses the stream (unit-tested).
+- `GET /api/settings` fills the Filed travelers table; empty, loading and error states are designed.
+- Client checks before upload: file type and the 4 MB limit. The server enforces the same.
 
 ## Checks run
-- `npm test`: 86 passed, 2 skipped. `npm run lint`: clean. `next build`: passes.
-- `impeccable detect --changed`: no findings.
-- Screenshots at 1440x900 and 390x844 reviewed. The "Missing SUPABASE..." banner in them is the local machine having no env vars; the deployed app has them.
-- The Impeccable documenter ran afterwards and wrote `DESIGN.md` (with a sidecar in `.impeccable/design.json`). The finish-reviewer subagent was not run; a whole-codebase review was done instead (`docs/review.md`).
+- `npm test`: 106 passed, 2 skipped. `npm run lint`: clean. `next build`: passes.
+- Impeccable finish reviewer ran three rounds (recapture, fix, fix) and returned **ship**. Evidence screenshots at 1440x900 and 390x844 for empty, rows, running (stream held open), done, failed, not saved and out of money are in `.impeccable/review/` (git-ignored scratch).
+- Captures use mocked `/api/chat` and `/api/settings` responses with the real UI code; the live path was checked in Chrome on a Vercel preview with the real back end.
+- `DESIGN.md` and `.impeccable/design.json` were regenerated by the Impeccable documenter from the shipped code.
+- Known small debt: button hover and pressed colors are hardcoded rather than tokens; `IconCheck` and `IconBlock` are unused.
