@@ -4,7 +4,7 @@ import { agentDefs, printMaster, reader, settings } from '@/lib/agents';
 test('each agent uses the model the spec assigns', () => {
   expect(printMaster.model).toBe('claude-opus-5-5');
   expect(reader.model).toBe('claude-haiku-5-5');
-  expect(settings.model).toBe('claude-haiku-5-5');
+  expect(settings.model).toBe('claude-sonnet-5-5');
 });
 
 test('agent names are unique', () => {

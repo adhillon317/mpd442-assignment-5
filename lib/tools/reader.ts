@@ -3,6 +3,7 @@ import type { AgentRunner, RequestContext } from './context';
 
 export function readerTool(ctx: RequestContext, run: AgentRunner): () => Promise<string> {
   return async () => {
+    if (ctx.readerReport) return ctx.readerReport; // each helper runs once per request
     if (!ctx.measure.ok) {
       ctx.readerReport = `VERDICT: REJECT\nFile: ${sanitizeFileName(ctx.fileName)}\nReason: ${ctx.measure.reason}`;
       return ctx.readerReport;

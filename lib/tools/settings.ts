@@ -5,6 +5,7 @@ export function settingsTool(
   run: AgentRunner,
 ): (input: { material?: string; color?: string; notes?: string }) => Promise<string> {
   return async (input) => {
+    if (ctx.settingsReport) return ctx.settingsReport; // each helper runs once per request
     if (!ctx.readerReport) return 'Error: call reader first. Settings needs the Reader report.';
     if (parseVerdict(ctx.readerReport) === 'REJECT') return 'No settings: the Reader rejected this model.';
     const payload = {

@@ -74,3 +74,48 @@ test('sanitizeFileName turns empty or all-symbol names into model', () => {
 test('sanitizeFileName is safe for unicode and path tricks', () => {
   expect(sanitizeFileName('../../etc/pässwd 模型.stl')).toMatch(/^[\w.-]{1,80}$/);
 });
+
+// --- temperature and speed ranges (checked in code, per material) ---
+const withTs = (material: string, temps: string, speed: string): SettingsRow => ({ ...row(false), material, temps, speed });
+const run = (r: SettingsRow) => validateSettings(m(0, 0), r);
+
+test('in-range PLA temperatures and speed are left exactly as written', () => {
+  const { row: out, corrections } = run(withTs('PLA', '210/60', '60 mm/s'));
+  expect(out.temps).toBe('210/60');
+  expect(out.speed).toBe('60 mm/s');
+  expect(corrections).toEqual([]);
+});
+
+test('PLA nozzle above its range is lowered to the maximum and reported', () => {
+  const { row: out, corrections } = run(withTs('PLA', '280/60', '60'));
+  expect(out.temps).toBe('230/60');
+  expect(corrections.join(' ')).toMatch(/nozzle/i);
+});
+
+test('PETG bed below its range is raised and reported', () => {
+  const { row: out, corrections } = run(withTs('PETG', '240/30', '50'));
+  expect(out.temps).toBe('240/70');
+  expect(corrections.join(' ')).toMatch(/bed/i);
+});
+
+test('temperatures with units and separators are parsed', () => {
+  expect(run(withTs('PLA', '210°C nozzle / 60°C bed', '60')).corrections).toEqual([]);
+  expect(run(withTs('ABS', '300 C / 100 C', '60')).row.temps).toBe('260/100');
+});
+
+test('unparseable temperatures fall back to the material default and are reported', () => {
+  const { row: out, corrections } = run(withTs('PLA', 'hot', '60'));
+  expect(out.temps).toBe('210/60');
+  expect(corrections.join(' ')).toMatch(/temperature/i);
+});
+
+test('speed is clamped to 10 to 300 mm/s, and TPU to at most 40', () => {
+  expect(run(withTs('PLA', '210/60', '900')).row.speed).toBe('300 mm/s');
+  expect(run(withTs('PLA', '210/60', '2')).row.speed).toBe('10 mm/s');
+  expect(run(withTs('TPU', '220/50', '80')).row.speed).toBe('40 mm/s');
+  expect(run(withTs('PLA', '210/60', 'fast')).row.speed).toBe('60 mm/s');
+});
+
+test('an unknown material still gets sanity limits', () => {
+  expect(run(withTs('Wood-fill', '500/60', '60')).row.temps).toBe('320/60');
+});

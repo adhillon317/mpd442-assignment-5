@@ -26,3 +26,8 @@ Reviewed `main` at 5df07e8, read-only. Tests and lint were green before the revi
 When the Claude API says the account is out of money (HTTP 402, or a 400/403/429 whose message mentions credits, usage or spend limits, budget or billing), the chat route sends an error event with `code: out_of_money`. The server instance then stops calling Claude and answers every request the same way. The page replaces the form with "We ran out of money". Saved rows stay visible.
 
 Limits: the stop is per server instance and resets when the instance restarts, and the error shapes are matched by message because the exact spend-cap error could not be triggered live. The per-session managed-agent budget (50 cents) is separate and is not treated as out of money.
+
+## Settings model and temperature checks (added at Azad's request)
+- Settings now uses `claude-sonnet-5-5` (was haiku). To hold cost, the Reader and Settings helpers each run at most once per request (a repeat call returns the earlier report), and the per-session budget and 6-call cap stay.
+- `validateSettings` now checks nozzle and bed temperature per material (PLA, PETG, ABS/ASA, TPU, nylon, PC; sanity limits for others) and print speed (10 to 300 mm/s, TPU at most 40). Out-of-range values are moved to the nearest limit and reported; unreadable values fall back to the material default.
+- Sonnet's price was not verified; check spend after a few runs.

@@ -16,7 +16,7 @@ TypeScript, Next.js (App Router), Node runtime on Vercel Functions, Tailwind, Su
 - No API key anywhere. Never read or set `ANTHROPIC_API_KEY`. Every client comes from `createClaudeClient()` in `lib/claude/client.ts`.
 - Secrets only in `.env.local` and Vercel env vars. Never commit them.
 - Do not touch the Vercel team slug `adhillon317` or the three existing `ANTHROPIC_*` env vars.
-- Models: Print Master `claude-opus-5-5`; Reader and Settings `claude-haiku-5-5`.
+- Models: Print Master `claude-opus-5-5`; Reader `claude-haiku-5-5`; Settings `claude-sonnet-5-5`.
 - Build volume 256 mm cube; supports required when overhang area > 5% or max overhang > 45 degrees.
 - Material and color default to white PLA when missing.
 - Upload limit 4 MB. Route: Node runtime, `maxDuration = 300`, internal deadline 240 s.

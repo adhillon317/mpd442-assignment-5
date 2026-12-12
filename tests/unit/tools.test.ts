@@ -86,3 +86,18 @@ test('parseVerdict reads the three verdicts and null for junk', () => {
   expect(parseVerdict('looks fine to me')).toBeNull();
   expect(parseVerdict(undefined)).toBeNull();
 });
+
+test('each helper agent runs at most once per request; a repeat call returns the earlier report', async () => {
+  const c = ctx({ readerReport: undefined });
+  const { run, calls } = recorder('VERDICT: PRINTABLE\nfine');
+  const reader = readerTool(c, run);
+  await reader(); const again = await reader();
+  expect(calls).toHaveLength(1);
+  expect(again).toMatch(/VERDICT: PRINTABLE/);
+  const s = settingsTool(c, recorder('settings out').run);
+  const rec = recorder('settings out');
+  const st = settingsTool(c, rec.run);
+  await st({}); await st({});
+  expect(rec.calls).toHaveLength(1);
+  void s;
+});

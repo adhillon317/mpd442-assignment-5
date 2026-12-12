@@ -44,7 +44,7 @@ A customer uploads a 3D model (STL, OBJ or 3MF) and says what material and color
 |---|---|---|---|
 | Print Master | claude-opus-5-5 | Talks to the customer, defaults material and color to white PLA, calls helpers, checks Settings against Reader numbers, saves one row, replies in 3 to 5 lines | `reader`, `settings`, `save_settings` |
 | Reader | claude-haiku-5-5 | Judges the measurements and returns a verdict report: PRINTABLE, PRINTABLE WITH WARNINGS, or REJECT | none |
-| Settings | claude-haiku-5-5 | Recommends layer height, infill, walls, temps, speed, supports, orientation, risk, with a reason for each | none |
+| Settings | claude-sonnet-5-5 (changed from haiku after the plan: it drives print quality; each helper now runs once per request to hold cost) | Recommends layer height, infill, walls, temps, speed, supports, orientation, risk, with a reason for each | none |
 
 Prompts are carried over from the n8n workflow (see `claude/print-master-source-notes.md` and the n8n prototype `cWtd6whMcYZFafTJ`), trimmed to the slim core. Agent definitions (name, model, system prompt, tools) live in the repo as typed constants in `lib/agents/`.
 

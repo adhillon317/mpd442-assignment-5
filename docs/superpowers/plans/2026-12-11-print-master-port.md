@@ -16,7 +16,7 @@
 - No API key anywhere; never read or set `ANTHROPIC_API_KEY`. Every Claude client comes from `createClaudeClient()` in `lib/claude/client.ts` (copied unchanged from the course starter `claude-client.ts`).
 - Secrets only in `.env.local` and Vercel env vars; `.env*` is git-ignored; never commit them.
 - Do not change the Vercel team slug `adhillon317` or the three existing `ANTHROPIC_*` env vars.
-- Models: Print Master `claude-opus-5-5`; Reader `claude-haiku-5-5`; Settings `claude-haiku-5-5`.
+- Models: Print Master `claude-opus-5-5`; Reader `claude-haiku-5-5`; Settings `claude-sonnet-5-5` (changed later, see docs/review.md).
 - Build volume 256 x 256 x 256 mm; overhang limit 45 degrees from vertical; supports required when overhang area > 5 percent or max overhang > 45 degrees.
 - Material and color default to white PLA when missing (reply says so).
 - Upload limit 4 MB (Vercel body limit is 4.5 MB). Route: Node runtime, `maxDuration = 300`, internal deadline 240 s.
