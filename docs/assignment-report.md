@@ -90,9 +90,12 @@ The design and the plan were written with Superpowers Brainstorming and Writing 
 
 **Known limits** (`docs/review.md`): no rate limiting on the public endpoints, the table shows everyone's rows, a closed tab does not cancel a running job, and only the job just run can be exported as a 3MF.
 
-**What I would do differently** *(draft from the build record; Azad to rewrite in his own words)*:
-- Commit each failing test separately before its code, so the history itself proves test-first.
-- Put measuring in code from the start, as here, and keep agents to judgement: the n8n Reader ran mesh code in a sandbox, which was slower and harder to test.
-- Decide the Settings model by trying both: it started on Haiku and was moved to Sonnet only after review.
-- Store uploaded models (with a retention limit) if older jobs need a 3MF export.
-- Add rate limiting and per-user rows before opening the app beyond a class demo.
+**Reflection** *(in Azad's words)*
+
+*What surprised me.* What surprised me most was how easily most things translate into code. It really solidifies that code truly is a "language", and that meaning in one mode can be transferred to meaning in another mode, which is fascinating to think about: human thought turns into code, the code ultimately turns into binary, and that becomes a computer's output.
+
+*Where planning helped.* Planning saved me because I could take the existing idea from a previous assignment and apply it here. I could then ask AI to make the fixes needed to apply what I needed and wanted, and get the outcome I was after.
+
+*What I would do differently.* Next time I would add storage, so you can see and save your past work. I would also add a visual viewer of the file while its settings are being made, so it looks like a proper slicer.
+
+*What I would tell a classmate.* Having models ask other models for advice, guidance or support is a genuine game changer, and it is a technique I will be using in my future development projects.
