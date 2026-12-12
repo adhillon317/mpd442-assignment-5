@@ -1,8 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
 import type { SettingsStore, StoredRow } from '@/lib/tools/saveSettings';
+import type { ExportRow } from '@/lib/export/build3mf';
 
 /** Server-side only: uses the service-role key, which must never reach the browser. */
-export function createSettingsStore(): SettingsStore {
+export function createSettingsStore(): SettingsStore & { byOrderId(id: string): Promise<ExportRow | null> } {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.');
@@ -25,6 +26,15 @@ export function createSettingsStore(): SettingsStore {
         .limit(limit);
       if (error) throw new Error(error.message);
       return data ?? [];
+    },
+    async byOrderId(id: string) {
+      const { data, error } = await db
+        .from('print_settings')
+        .select('order_id,created_at,file,material,color,size_mm,layer_height,infill,walls,temps,speed,supports,orientation,risk,reader_verdict,notes')
+        .eq('order_id', id)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return (data as ExportRow | null) ?? null;
     },
   };
 }

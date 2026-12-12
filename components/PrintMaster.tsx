@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseSse } from '@/lib/client/sse';
-import { IconAlert, IconCircleCheck, IconCube, IconList, IconOctagon, IconUpload, IconX } from './icons';
+import { IconAlert, IconCircleCheck, IconCube, IconDownload, IconList, IconOctagon, IconUpload, IconX } from './icons';
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const ACCEPT = '.stl,.obj,.3mf';
@@ -62,6 +62,8 @@ export default function PrintMaster() {
   const [broke, setBroke] = useState(false);
   const [newest, setNewest] = useState('');
   const [notSaved, setNotSaved] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
   const [jobDate, setJobDate] = useState('');
   const travelerRef = useRef<HTMLElement>(null);
   const filed = rows?.find((r) => r.order_id === newest);
@@ -102,9 +104,32 @@ export default function PrintMaster() {
     t0.current[active] = now;
   }
 
+  async function download3mf() {
+    if (!file || !filed || exporting) return;
+    setExporting(true); setExportError('');
+    try {
+      const form = new FormData();
+      form.set('file', file); form.set('orderId', filed.order_id);
+      const res = await fetch('/api/export', { method: 'POST', body: form });
+      if (!res.ok) {
+        let m = `The server answered ${res.status}.`;
+        try { m = (await res.json()).message ?? m; } catch { /* keep default */ }
+        throw new Error(m);
+      }
+      const name = /filename="([^"]+)"/.exec(res.headers.get('content-disposition') ?? '')?.[1] ?? `${filed.order_id}.3mf`;
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setLive('3MF downloaded.');
+    } catch (e) {
+      setExportError(e instanceof Error ? e.message : 'The download failed.');
+    } finally { setExporting(false); }
+  }
+
   async function run() {
     if (!file || running) return;
-    setRunning(true); setError(''); setReply(''); setNewest(''); setNotSaved(false);
+    setRunning(true); setError(''); setReply(''); setNewest(''); setNotSaved(false); setExportError('');
     setJobDate(new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
     if (window.matchMedia('(max-width: 767px)').matches) travelerRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     setSteps(['pending', 'pending', 'pending', 'pending']); setTimes([null, null, null, null]);
@@ -279,6 +304,16 @@ export default function PrintMaster() {
                 <p className="mt-1.5 whitespace-pre-line text-[15px] leading-[22px]">{reply}</p>
               </div>
             )}
+            {filed && file && !running && (
+              <div className="pm-rise mt-4 flex flex-col gap-2 border-t border-rule pt-4 sm:flex-row sm:items-center sm:gap-4">
+                <button type="button" onClick={download3mf} disabled={exporting}
+                  className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[4px] bg-route-container px-4 text-[15px] font-semibold text-sign hover:brightness-95 active:brightness-90 disabled:opacity-40">
+                  <IconDownload />{exporting ? 'Preparing...' : 'Download 3MF'}
+                </button>
+                <p className="text-[13px] text-ink-2">The model plus these settings, for the slicer of your choice.</p>
+              </div>
+            )}
+            {exportError && <p role="alert" className="mt-2 text-[13px] font-semibold text-[var(--bad)]">{exportError}</p>}
           </section>
         </div>
 
