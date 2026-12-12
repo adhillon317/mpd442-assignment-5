@@ -61,6 +61,10 @@ export default function PrintMaster() {
   const [rowsError, setRowsError] = useState('');
   const [broke, setBroke] = useState(false);
   const [newest, setNewest] = useState('');
+  const [notSaved, setNotSaved] = useState(false);
+  const [jobDate, setJobDate] = useState('');
+  const travelerRef = useRef<HTMLElement>(null);
+  const filed = rows?.find((r) => r.order_id === newest);
   const input = useRef<HTMLInputElement>(null);
   const t0 = useRef<number[]>([0, 0, 0, 0]);
 
@@ -100,7 +104,9 @@ export default function PrintMaster() {
 
   async function run() {
     if (!file || running) return;
-    setRunning(true); setError(''); setReply(''); setNewest('');
+    setRunning(true); setError(''); setReply(''); setNewest(''); setNotSaved(false);
+    setJobDate(new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
+    if (window.matchMedia('(max-width: 767px)').matches) travelerRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     setSteps(['pending', 'pending', 'pending', 'pending']); setTimes([null, null, null, null]);
     t0.current = [Date.now(), 0, 0, 0];
     let failedAt = 0; let sawDone = false;
@@ -127,7 +133,7 @@ export default function PrintMaster() {
             sawDone = true;
             const now = Date.now();
             let saved = false; try { saved = JSON.parse(e.data).saved === true; } catch { /* ignore */ }
-            setSteps(['done', 'done', 'done', saved ? 'done' : 'pending']);
+            setSteps(['done', 'done', 'done', saved ? 'done' : 'pending']); setNotSaved(!saved);
             setTimes((t) => t.map((v, i) => v ?? Math.max(1, Math.round((now - (t0.current[i] || now)) / 1000))));
             let id = ''; try { id = JSON.parse(e.data).orderId ?? ''; } catch { /* ignore */ }
             loadRows(saved ? id : undefined);
@@ -158,7 +164,7 @@ export default function PrintMaster() {
 
       <div className="mx-auto w-full max-w-[1200px] px-4 pt-6 md:px-6">
         {broke && (
-          <section role="alert" className="pm-rise overflow-hidden rounded-lg border border-rule bg-sheet shadow-[var(--shadow)]">
+          <section role="alert" className="pm-rise overflow-hidden rounded-[4px] border border-rule bg-sheet">
             <div className="flex items-center gap-3 bg-sign px-5 py-4 text-white">
               <span className="text-white"><IconOctagon /></span>
               <h2 className="text-[20px] font-bold">Print Master is out of service</h2>
@@ -171,17 +177,17 @@ export default function PrintMaster() {
         )}
 
         <div className={`grid gap-6 md:grid-cols-12 ${broke ? 'hidden' : ''}`}>
-          <section className="sheet p-5 md:col-span-5" aria-labelledby="job-h">
+          <section className="sheet min-w-0 p-5 md:col-span-5" aria-labelledby="job-h">
             <h2 id="job-h" className="text-[17px] font-bold leading-6">Job intake</h2>
             {file ? (
-              <div className="mt-4 flex h-[200px] flex-col items-center justify-center gap-3 rounded-md border border-rule bg-well px-4 text-center transition-all duration-200">
+              <div className="mt-4 flex h-[200px] flex-col items-center justify-center gap-3 rounded-[4px] border-y border-rule px-4 text-center transition-all duration-200">
                 <span className="text-route"><IconCube /></span>
                 <div className="max-w-full">
                   <p className="truncate font-mono text-[13px] font-semibold">{file.name}</p>
                   <p className="font-mono text-[12px] text-ink-2">{fmtSize(file.size)}</p>
                 </div>
                 <button type="button" onClick={() => { setFile(null); setReply(''); setError(''); setSteps(['pending', 'pending', 'pending', 'pending']); }} disabled={running}
-                  className="inline-flex h-9 items-center gap-1 rounded-md px-3 text-[13px] font-semibold text-route hover:bg-route/10 active:bg-route/15 disabled:opacity-40 disabled:hover:bg-transparent">
+                  className="inline-flex h-9 items-center gap-1 rounded-[4px] px-3 text-[13px] font-semibold text-route hover:bg-route/10 active:bg-route/15 disabled:opacity-40 disabled:hover:bg-transparent">
                   <IconX />Remove
                 </button>
               </div>
@@ -190,11 +196,11 @@ export default function PrintMaster() {
                 onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={(e) => { e.preventDefault(); setDragging(false); choose(e.dataTransfer.files[0]); }}
-                className={`mt-4 flex h-[200px] flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed px-4 text-center transition-colors duration-150 ${dragging ? 'border-route bg-route-container' : 'border-rule-strong bg-well'}`}
+                className={`mt-4 flex h-[200px] flex-col items-center justify-center gap-3 rounded-[4px] border-2 border-dashed px-4 text-center transition-colors duration-150 ${dragging ? 'border-route bg-route-container' : 'border-rule-strong bg-well'}`}
               >
                 <span className="text-route"><IconUpload /></span>
                 <p className="text-[15px]">Drop an STL, OBJ or 3MF here (up to 4&nbsp;MB)</p>
-                <button type="button" onClick={() => input.current?.click()} className="inline-flex h-10 items-center rounded-md bg-route-container px-4 text-[15px] font-semibold text-sign hover:brightness-95 active:brightness-90">
+                <button type="button" onClick={() => input.current?.click()} className="inline-flex h-10 items-center rounded-[4px] bg-route-container px-4 text-[15px] font-semibold text-sign hover:brightness-95 active:brightness-90">
                   Choose a file
                 </button>
               </div>
@@ -204,21 +210,26 @@ export default function PrintMaster() {
             <label htmlFor="msg" className="mt-5 block text-[13px] font-semibold">Material and color</label>
             <input id="msg" value={message} onChange={(e) => setMessage(e.target.value)} disabled={running} maxLength={300}
               placeholder="e.g. black PETG"
-              className="mt-1.5 h-10 w-full rounded-md border border-rule-strong bg-well px-3 text-[15px] text-ink placeholder:text-ink-2 focus:border-2 focus:border-route disabled:opacity-40" />
+              className="mt-1.5 h-10 w-full rounded-[4px] border border-rule-strong bg-well px-3 text-[15px] text-ink placeholder:text-ink-2 focus:border-2 focus:border-route disabled:opacity-40" />
             <p className="mt-1.5 text-[12px] text-ink-2">Leave it empty for white PLA.</p>
 
             <div className="fixed inset-x-0 bottom-0 z-10 border-t border-rule bg-sheet p-4 md:static md:mt-5 md:border-0 md:bg-transparent md:p-0">
               <button type="button" onClick={run} disabled={!file || running}
-                className="btn-primary h-12 w-full rounded-md text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40 md:h-10">
+                className="btn-primary h-12 w-full rounded-[4px] text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40 md:h-10">
                 {running ? 'Working...' : 'Prepare settings'}
               </button>
             </div>
           </section>
 
-          <section className="sheet p-5 md:col-span-7" aria-labelledby="run-h">
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 id="run-h" className="text-[17px] font-bold leading-6">Traveler</h2>
-              <p className="truncate font-mono text-[12px] text-ink-2">{file ? file.name : 'no file on this traveler'}</p>
+          <section ref={travelerRef} className="sheet min-w-0 scroll-mt-4 p-5 md:col-span-7" aria-labelledby="run-h">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 id="run-h" className="text-[24px] font-extrabold leading-8 tracking-tight">Traveler</h2>
+                <p className="mt-0.5 break-words text-[13px] text-ink-2">
+                  {file ? <>No. <span className="font-mono font-semibold text-ink">{filed ? filed.order_id : 'pending'}</span> · <span className="font-mono">{file.name}</span>{jobDate ? ` · ${jobDate}` : ''}</> : 'No file on this traveler'}
+                </p>
+              </div>
+              {filed && <div className="pm-rise shrink-0 pt-1">{verdictPlate(filed.reader_verdict)}</div>}
             </div>
             <ol className="mt-4 divide-y divide-rule border-y border-rule">
               {OPS.map((op, i) => {
@@ -232,8 +243,8 @@ export default function PrintMaster() {
                     </div>
                     <p className="hidden text-[13px] text-ink-2 sm:block">{op.who}</p>
                     <div className="flex min-h-8 items-center justify-end gap-2">
-                      {st === 'pending' && <span className="h-6 w-16 rounded-[4px] border border-dashed border-rule-strong" aria-label="not started" />}
-                      {st === 'active' && <span className="pm-working stamp !rotate-0 text-route !shadow-none">Running</span>}
+                      {st === 'pending' && !(i === 3 && notSaved) && <span className="h-6 w-16 rounded-[4px] border border-dashed border-rule-strong" aria-label="not started" />}
+                      {st === 'active' && <span className="pm-working stamp !rotate-0 text-sign">Running</span>}
                       {st === 'done' && (
                         <>
                           <span className="font-mono text-[12px] text-ink-2">{times[i] !== null ? `${times[i]} s` : ''}</span>
@@ -241,27 +252,29 @@ export default function PrintMaster() {
                         </>
                       )}
                       {st === 'failed' && <span className="stamp stamp-land text-[var(--bad)]">Stopped</span>}
+                      {st === 'pending' && i === 3 && notSaved && <span className="stamp stamp-land text-[var(--warn)]">Not saved</span>}
                     </div>
                   </li>
                 );
               })}
             </ol>
             <p className="sr-only" role="status" aria-live="polite">{live}</p>
+            {notSaved && <p className="pm-rise mt-3 text-[13px] font-semibold text-[var(--warn)]">The settings were prepared but not filed. Run the job again to save the row.</p>}
 
             {!running && !reply && !error && steps.every((s) => s === 'pending') && (
               <p className="mt-4 text-[13px] text-ink-2">Code measures the file, two agents judge it and choose settings, then one row is saved. Each operation is stamped as it finishes.</p>
             )}
             {error && (
-              <div role="alert" className="pm-rise mt-4 flex items-start gap-3 rounded-md bg-[var(--bad-bg)] p-4 text-[var(--bad)]">
+              <div role="alert" className="pm-rise mt-4 flex items-start gap-3 rounded-[4px] bg-[var(--bad-bg)] p-4 text-[var(--bad)]">
                 <span className="mt-0.5"><IconOctagon /></span>
                 <div className="flex-1 text-[15px]">
                   <p className="font-semibold">{error}</p>
-                  {file && !running && <button type="button" onClick={run} className="mt-2 inline-flex h-9 items-center rounded-md px-3 text-[13px] font-semibold underline underline-offset-2 hover:bg-black/5">Try again</button>}
+                  {file && !running && <button type="button" onClick={run} className="mt-2 inline-flex h-9 items-center rounded-[4px] px-3 text-[13px] font-semibold underline underline-offset-2 hover:bg-black/5">Try again</button>}
                 </div>
               </div>
             )}
             {reply && (
-              <div className="pm-rise mt-4 rounded-md border border-rule bg-well p-4">
+              <div className="pm-rise mt-4 border-t-2 border-sign pt-3">
                 <p className="text-[13px] font-bold">Inspector&apos;s note</p>
                 <p className="mt-1.5 whitespace-pre-line text-[15px] leading-[22px]">{reply}</p>
               </div>
@@ -271,10 +284,10 @@ export default function PrintMaster() {
 
         <section className="sheet mt-6 overflow-hidden" aria-labelledby="rows-h">
           <h2 id="rows-h" className="px-5 pt-5 text-[17px] font-bold leading-6">Filed travelers</h2>
-          {rowsError && <p role="alert" className="mx-5 mt-4 rounded-md bg-[var(--bad-bg)] p-3 text-[13px] font-semibold text-[var(--bad)]">{rowsError}</p>}
-          {rows === null && !rowsError && <div className="mx-5 mt-4 h-24 animate-pulse rounded-md bg-well" aria-label="Loading saved settings" />}
+          {rowsError && <p role="alert" className="mx-5 mt-4 rounded-[4px] bg-[var(--bad-bg)] p-3 text-[13px] font-semibold text-[var(--bad)]">{rowsError}</p>}
+          {rows === null && !rowsError && <div className="mx-5 mt-4 h-24 animate-pulse rounded-[4px] bg-well" aria-label="Loading saved settings" />}
           {rows && rows.length === 0 && (
-            <div className="mx-5 mt-4 flex flex-col items-center gap-2 rounded-md bg-well px-4 py-10 text-center text-ink-2">
+            <div className="mx-5 mt-4 flex flex-col items-center gap-2 border-t border-rule px-4 py-10 text-center text-ink-2">
               <IconList />
               <p className="max-w-md text-[15px]">No filed travelers yet. Drop a model to run the first job; each run saves one row with size, layer height, infill, walls, supports, risk and verdict.</p>
             </div>
@@ -305,9 +318,9 @@ export default function PrintMaster() {
                   </tbody>
                 </table>
               </div>
-              <ul className="space-y-3 p-5 pt-4 md:hidden">
+              <ul className="divide-y divide-rule px-5 pb-2 pt-2 md:hidden">
                 {rows.map((r) => (
-                  <li key={r.order_id} className={`rounded-md border border-rule p-3 ${r.order_id === newest ? 'pm-flash' : ''}`}>
+                  <li key={r.order_id} className={`py-3 ${r.order_id === newest ? 'pm-flash' : ''}`}>
                     <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-[13px] font-semibold">{r.file}</span>{verdictPlate(r.reader_verdict)}</div>
                     <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[13px]">
                       <div><dt className="text-ink-2">Material</dt><dd>{r.material}, {r.color}</dd></div>
