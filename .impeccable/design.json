@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:09:17+00:00",
+  "title": "Design System: Print Master",
+  "extensions": {
+    "colorMeta": {
+      "page-grey": {
+        "role": "neutral",
+        "displayName": "Page Grey",
+        "canonical": "#f5f5f7",
+        "tonalRamp": [
+          "#242429",
+          "#393947",
+          "#4f4f63",
+          "#66667f",
+          "#808099",
+          "#a4a4b6",
+          "#ccccd6",
+          "#f1f1f3"
+        ]
+      },
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#adadad",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "surface-tint": {
+        "role": "neutral",
+        "displayName": "Surface Tint",
+        "canonical": "#f0f1f4",
+        "tonalRamp": [
+          "#23242a",
+          "#363b4a",
+          "#4c5267",
+          "#616a84",
+          "#7b839e",
+          "#a1a7ba",
+          "#caced8",
+          "#f1f2f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "#252527",
+          "#3e3e42",
+          "#56565c",
+          "#6f6f77",
+          "#888890",
+          "#ababb0",
+          "#d0d0d3",
+          "#f2f2f3"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#5e5e66",
+        "tonalRamp": [
+          "#252527",
+          "#3d3d42",
+          "#56565d",
+          "#6e6e77",
+          "#888891",
+          "#aaaab1",
+          "#cfcfd3",
+          "#f2f2f3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e3e8",
+        "tonalRamp": [
+          "#242428",
+          "#393946",
+          "#505062",
+          "#67677e",
+          "#818198",
+          "#a5a5b5",
+          "#cdcdd6",
+          "#f2f2f3"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#8e8e96",
+        "tonalRamp": [
+          "#252527",
+          "#3d3d42",
+          "#56565d",
+          "#6f6f77",
+          "#888890",
+          "#aaaab0",
+          "#cfcfd3",
+          "#f2f2f3"
+        ]
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#0b57d0",
+        "tonalRamp": [
+          "#12223b",
+          "#063379",
+          "#0947aa",
+          "#0c5bda",
+          "#2575f3",
+          "#649df7",
+          "#a8c8fa",
+          "#ebf1f9"
+        ]
+      },
+      "on-signal-blue": {
+        "role": "neutral",
+        "displayName": "On Signal Blue",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#adadad",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "blue-container": {
+        "role": "primary",
+        "displayName": "Blue Container",
+        "canonical": "#d3e3fd",
+        "tonalRamp": [
+          "#11213b",
+          "#06327a",
+          "#0846ab",
+          "#0a5adc",
+          "#2373f5",
+          "#639cf8",
+          "#a7c7fb",
+          "#ebf1f9"
+        ]
+      },
+      "on-blue-container": {
+        "role": "primary",
+        "displayName": "On Blue Container",
+        "canonical": "#0842a0",
+        "tonalRamp": [
+          "#11213b",
+          "#063279",
+          "#0846aa",
+          "#0b5adb",
+          "#2474f4",
+          "#649cf7",
+          "#a8c7fb",
+          "#ebf1f9"
+        ]
+      },
+      "verdict-green": {
+        "role": "semantic",
+        "displayName": "Verdict Green",
+        "canonical": "#146c2e",
+        "tonalRamp": [
+          "#163620",
+          "#146c2e",
+          "#1c9740",
+          "#24c252",
+          "#3ddb6c",
+          "#75e696",
+          "#b2f1c4",
+          "#edf8f0"
+        ]
+      },
+      "verdict-green-bg": {
+        "role": "semantic",
+        "displayName": "Verdict Green Wash",
+        "canonical": "#e6f4ea",
+        "tonalRamp": [
+          "#1d2f22",
+          "#275935",
+          "#377c4a",
+          "#469f60",
+          "#60b979",
+          "#8ecda0",
+          "#bfe3c9",
+          "#eff5f1"
+        ]
+      },
+      "verdict-amber": {
+        "role": "semantic",
+        "displayName": "Verdict Amber",
+        "canonical": "#8a4b00",
+        "tonalRamp": [
+          "#3d280f",
+          "#804500",
+          "#b26100",
+          "#e67d00",
+          "#ff961a",
+          "#ffb45c",
+          "#ffd5a3",
+          "#faf3eb"
+        ]
+      },
+      "verdict-amber-bg": {
+        "role": "semantic",
+        "displayName": "Verdict Amber Wash",
+        "canonical": "#fef3e0",
+        "tonalRamp": [
+          "#3c2c11",
+          "#7c5004",
+          "#ad7006",
+          "#de8f07",
+          "#f8a921",
+          "#fac261",
+          "#fcdda6",
+          "#f9f4eb"
+        ]
+      },
+      "verdict-red": {
+        "role": "semantic",
+        "displayName": "Verdict Red",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#371816",
+          "#6d1712",
+          "#99201a",
+          "#c52a21",
+          "#de433a",
+          "#e87973",
+          "#f2b4b0",
+          "#f8eded"
+        ]
+      },
+      "verdict-red-bg": {
+        "role": "semantic",
+        "displayName": "Verdict Red Wash",
+        "canonical": "#fce8e6",
+        "tonalRamp": [
+          "#381714",
+          "#72170e",
+          "#9f2013",
+          "#cd2919",
+          "#e64232",
+          "#ee796d",
+          "#f5b4ad",
+          "#f8edec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Wordmark and card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text, buttons, inputs, table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, chips, text buttons, table headers."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Helper text, timings, file size."
+      },
+      "data-mono": {
+        "displayName": "Data Mono",
+        "purpose": "File names and order ids."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)",
+        "purpose": "Only elevation in the system; cards."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #ffffff, 0 0 0 4px #0b57d0",
+        "purpose": "Double focus ring on :focus-visible (gap color follows page in dark theme)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Entrance rise (250ms, 4px)."
+      },
+      {
+        "name": "pulse",
+        "value": "1.2s ease-in-out infinite, opacity 1 to 0.45",
+        "purpose": "Active step dot."
+      },
+      {
+        "name": "row-flash",
+        "value": "1.5s ease-out, primary-container to transparent",
+        "purpose": "Newly saved table row."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single main action per screen.",
+      "html": "<button class=\"ds-btn-primary\">Prepare settings</button>",
+      "css": ".ds-btn-primary{height:40px;padding:0 16px;border:0;border-radius:8px;background:#0b57d0;color:#fff;font:500 15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;cursor:pointer}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:active{filter:brightness(.95)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary action such as choosing a file.",
+      "html": "<button class=\"ds-btn-tonal\">Choose a file</button>",
+      "css": ".ds-btn-tonal{height:40px;padding:0 16px;border:0;border-radius:8px;background:#d3e3fd;color:#0842a0;font:500 15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;cursor:pointer}.ds-btn-tonal:hover{filter:brightness(.95)}.ds-btn-tonal:active{filter:brightness(.9)}.ds-btn-tonal:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Low-emphasis action such as Remove or Try again.",
+      "html": "<button class=\"ds-btn-text\">Remove</button>",
+      "css": ".ds-btn-text{height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#0b57d0;font:500 13px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;cursor:pointer}.ds-btn-text:hover{background:rgba(11,87,208,.1)}.ds-btn-text:active{background:rgba(11,87,208,.15)}.ds-btn-text:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Material and color field.",
+      "html": "<input class=\"ds-input\" placeholder=\"e.g. black PETG\">",
+      "css": ".ds-input{height:40px;width:240px;padding:0 12px;border:1px solid #8e8e96;border-radius:8px;background:#f0f1f4;color:#1d1d1f;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}.ds-input::placeholder{color:#5e5e66}.ds-input:focus{outline:none;border:2px solid #0b57d0;padding:0 11px}.ds-input:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #0b57d0}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White container with the single card shadow.",
+      "html": "<section class=\"ds-card\"><h2>Job</h2></section>",
+      "css": ".ds-card{background:#fff;border:1px solid #e3e3e8;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}.ds-card h2{margin:0;font:600 17px/24px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;color:#1d1d1f}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-ok",
+      "description": "Risk or verdict, always icon plus word.",
+      "html": "<span class=\"ds-chip\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg>Low risk</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:4px;border-radius:9999px;padding:2px 10px;font:500 13px/18px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;background:#e6f4ea;color:#146c2e}"
+    },
+    {
+      "name": "Drop Zone",
+      "kind": "custom",
+      "refersTo": "drop-zone",
+      "description": "Empty-state upload well with dashed edge.",
+      "html": "<div class=\"ds-drop\"><p>Drop an STL, OBJ or 3MF here (up to 4 MB)</p><button class=\"ds-btn-tonal\">Choose a file</button></div>",
+      "css": ".ds-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:220px;width:320px;border:2px dashed #8e8e96;border-radius:12px;background:#f0f1f4;color:#1d1d1f;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;text-align:center;transition:background .15s,border-color .15s}.ds-drop:hover{border-color:#0b57d0;background:rgba(11,87,208,.1)}.ds-drop p{margin:0}.ds-btn-tonal{height:40px;padding:0 16px;border:0;border-radius:8px;background:#d3e3fd;color:#0842a0;font:500 15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}"
+    },
+    {
+      "name": "Step Timeline",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Four-step progress rail driven by stream events.",
+      "html": "<ol class=\"ds-steps\"><li class=\"done\"><i></i>Measure<span>3 s</span></li><li class=\"active\"><b></b>Read<span>working</span></li><li class=\"pending\"><u></u>Choose settings</li></ol>",
+      "css": ".ds-steps{list-style:none;margin:0;padding:0;width:280px;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;color:#1d1d1f}.ds-steps li{display:flex;align-items:center;gap:12px;padding-bottom:20px}.ds-steps span{margin-left:auto;font-size:12px;color:#5e5e66}.ds-steps i{width:12px;height:12px;border-radius:50%;background:#0b57d0}.ds-steps b{width:12px;height:12px;border-radius:50%;background:#0b57d0;animation:ds-p 1.2s ease-in-out infinite}.ds-steps u{width:8px;height:8px;border-radius:50%;border:2px solid #5e5e66}.ds-steps .pending{color:#5e5e66}@keyframes ds-p{50%{opacity:.45}}"
+    },
+    {
+      "name": "Error Alert",
+      "kind": "custom",
+      "refersTo": "alert-error",
+      "description": "Red-wash panel for run failures.",
+      "html": "<div class=\"ds-alert\" role=\"alert\"><p>The connection ended before the run finished. Try again.</p></div>",
+      "css": ".ds-alert{padding:16px;border-radius:12px;background:#fce8e6;color:#b3261e;font:15px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif}.ds-alert p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shop-Floor Console",
+    "overview": "Print Master is an Operate-mode tool: an operator drops a model file, watches four honest steps advance, reads a short reply, and checks a saved row. The surface is a soft grey page carrying white cards, set in each platform's own system typeface, with one blue accent. The client's brief was Apple, Google and Microsoft collaborating on one product, and the build reads that as a single system: Apple's restraint and spacing, Material's tonal color roles and state layers, Fluent's layered card shadow and double focus ring.\n\nNumbers come from code and the screen says so by showing them: tabular figures, monospaced file names and order ids, a table of real saved rows. The AI is presented as a job runner with a log, never as a conversation. It supports a light theme by default (bright desk and projector use) with a full dark token set under `prefers-color-scheme`.\n\nIt rejects chatbot furniture (bubbles, avatars, typing dots), decorative color, and sample data.",
+    "keyCharacteristics": [
+      "One accent (signal blue); green, amber and red are reserved for risk and verdict.",
+      "System font stack, no webfonts, tabular figures everywhere.",
+      "Flat grey page, white cards, one soft two-layer shadow.",
+      "Status is always icon plus word, never color alone.",
+      "Motion is short (150 to 250 ms) and fully off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Blue is the only brand color. Green, amber and red mean risk or verdict and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Icon Plus Word Rule",
+        "body": "A semantic color never carries meaning alone; every chip pairs a stroke icon with a word (\"Low risk\", \"Rejected\").",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Lift Rule",
+        "body": "Only cards lift. Wells, chips, buttons and alerts stay flat and are separated by tint or hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Signal Blue (#0b57d0) as the only accent and use green, amber and red solely for risk and verdict.",
+      "**Do** pair every status color with an icon and a word.",
+      "**Do** use the system font stack with tabular figures; set file names and ids in the mono stack.",
+      "**Do** keep the 8 px control radius, 12 px container radius and the single card shadow.",
+      "**Do** drive progress from real stream events and keep motion between 150 and 250 ms, off under `prefers-reduced-motion`.",
+      "**Do** show the focus ring (2 px white gap plus 2 px blue) on every focusable element, in both themes.",
+      "**Do** give empty, loading and error states a designed treatment that says what to do next."
+    ],
+    "donts": [
+      "**Don't** use chat bubbles, avatars, typing indicators or any conversational chrome for the AI.",
+      "**Don't** add sample or placeholder data to the table.",
+      "**Don't** introduce a second brand color, gradients, or shadows on anything but cards.",
+      "**Don't** add webfonts or a display face; the platform-native face is the concept.",
+      "**Don't** rely on color alone to carry risk or verdict."
+    ]
+  }
+}

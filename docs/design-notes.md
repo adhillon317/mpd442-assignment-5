@@ -35,4 +35,4 @@ Fable was asked for the direction first but was unavailable (it needs usage cred
 - `npm test`: 86 passed, 2 skipped. `npm run lint`: clean. `next build`: passes.
 - `impeccable detect --changed`: no findings.
 - Screenshots at 1440x900 and 390x844 reviewed. The "Missing SUPABASE..." banner in them is the local machine having no env vars; the deployed app has them.
-- Not done: the Impeccable finish-reviewer and documenter subagents were not run, so there is no `DESIGN.md`. This file is the design record. A live upload through the finished UI (including the vase 3MF) is the next check on the Vercel preview.
+- The Impeccable documenter ran afterwards and wrote `DESIGN.md` (with a sidecar in `.impeccable/design.json`). The finish-reviewer subagent was not run; a whole-codebase review was done instead (`docs/review.md`).
