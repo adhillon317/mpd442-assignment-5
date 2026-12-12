@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Overpass, Overpass_Mono } from "next/font/google";
 import "./globals.css";
+
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", display: "swap" });
+const overpassMono = Overpass_Mono({ subsets: ["latin"], variable: "--font-overpass-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Print Master",
@@ -8,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className={`${overpass.variable} ${overpassMono.variable} h-full`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

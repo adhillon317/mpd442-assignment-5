@@ -2,11 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseSse } from '@/lib/client/sse';
-import { IconAlert, IconBlock, IconCheck, IconCube, IconList, IconUpload, IconX } from './icons';
+import { IconAlert, IconCircleCheck, IconCube, IconList, IconOctagon, IconUpload, IconX } from './icons';
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const ACCEPT = '.stl,.obj,.3mf';
-const STEPS = ['Measure', 'Read', 'Choose settings', 'Save'] as const;
+const OPS = [
+  { no: '10', name: 'Measure', who: 'Code' },
+  { no: '20', name: 'Read', who: 'Reader agent' },
+  { no: '30', name: 'Choose settings', who: 'Settings agent' },
+  { no: '40', name: 'Save', who: 'Database' },
+] as const;
 const STEP_FOR: Record<string, number> = {
   'Measuring your model...': 0,
   'Reading your model...': 1,
@@ -30,17 +35,17 @@ function sessionId(): string {
   } catch { return 'anonymous'; }
 }
 
-function Chip({ tone, label }: { tone: 'ok' | 'warn' | 'bad'; label: string }) {
+function Plate({ tone, label }: { tone: 'ok' | 'warn' | 'bad'; label: string }) {
   const cls = { ok: 'bg-[var(--ok-bg)] text-[var(--ok)]', warn: 'bg-[var(--warn-bg)] text-[var(--warn)]', bad: 'bg-[var(--bad-bg)] text-[var(--bad)]' }[tone];
-  const Icon = tone === 'ok' ? IconCheck : tone === 'warn' ? IconAlert : IconBlock;
+  const Icon = tone === 'ok' ? IconCircleCheck : tone === 'warn' ? IconAlert : IconOctagon;
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-medium leading-[18px] ${cls}`}>
-      <span className="scale-[0.7] -mx-1"><Icon /></span>{label}
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2 py-0.5 text-[13px] font-semibold leading-[18px] ${cls}`}>
+      <span className="scale-[0.75] -mx-0.5"><Icon /></span>{label}
     </span>
   );
 }
-const verdictChip = (v: string) => <Chip tone={v === 'PRINTABLE' ? 'ok' : v === 'REJECT' ? 'bad' : 'warn'} label={v === 'PRINTABLE WITH WARNINGS' ? 'Printable with warnings' : v === 'PRINTABLE' ? 'Printable' : v === 'REJECT' ? 'Rejected' : v} />;
-const riskChip = (r: Row['risk']) => <Chip tone={r === 'low' ? 'ok' : r === 'medium' ? 'warn' : 'bad'} label={`${r[0].toUpperCase()}${r.slice(1)} risk`} />;
+const verdictPlate = (v: string) => <Plate tone={v === 'PRINTABLE' ? 'ok' : v === 'REJECT' ? 'bad' : 'warn'} label={v === 'PRINTABLE WITH WARNINGS' ? 'Printable with warnings' : v === 'PRINTABLE' ? 'Printable' : v === 'REJECT' ? 'Rejected' : v} />;
+const riskPlate = (r: Row['risk']) => <Plate tone={r === 'low' ? 'ok' : r === 'medium' ? 'warn' : 'bad'} label={`${r[0].toUpperCase()}${r.slice(1)} risk`} />;
 
 export default function PrintMaster() {
   const [file, setFile] = useState<File | null>(null);
@@ -142,163 +147,185 @@ export default function PrintMaster() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 pb-24 md:px-6 md:pb-12">
-      <header className="flex h-14 items-center justify-between">
-        <div className="flex items-center gap-2 text-[17px] font-semibold"><span className="text-primary"><IconCube /></span>Print Master</div>
-        <p className="text-[13px] text-ink-2">Build volume 256 mm</p>
+    <div className="min-h-screen pb-28 md:pb-12">
+      <header className="bg-sign text-white">
+        <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-4 md:h-16 md:px-6">
+          <div className="flex items-center gap-2.5 text-[20px] font-extrabold tracking-tight"><span className="text-white"><IconCube /></span>Print Master</div>
+          <p className="hidden text-[13px] font-medium text-sign-2 sm:block">Job traveler &middot; build volume 256 mm</p>
+        </div>
       </header>
       <h1 className="sr-only">Print Master</h1>
 
-      {broke && (
-        <div role="alert" className="card pm-rise mx-auto mt-10 max-w-xl p-8 text-center">
-          <h2 className="text-[28px] font-semibold leading-[34px]">We ran out of money</h2>
-          <p className="mt-3 text-[15px] text-ink-2">Print Master is switched off until more budget is added. Your earlier saved settings are still below.</p>
+      <div className="mx-auto w-full max-w-[1200px] px-4 pt-6 md:px-6">
+        {broke && (
+          <section role="alert" className="pm-rise overflow-hidden rounded-lg border border-rule bg-sheet shadow-[var(--shadow)]">
+            <div className="flex items-center gap-3 bg-sign px-5 py-4 text-white">
+              <span className="text-white"><IconOctagon /></span>
+              <h2 className="text-[20px] font-bold">Print Master is out of service</h2>
+            </div>
+            <div className="p-6">
+              <p className="text-[28px] font-bold leading-[34px]">We ran out of money</p>
+              <p className="mt-2 max-w-xl text-[15px] text-ink-2">Out of budget until more is added. Your earlier saved settings stay in the table below.</p>
+            </div>
+          </section>
+        )}
+
+        <div className={`grid gap-6 md:grid-cols-12 ${broke ? 'hidden' : ''}`}>
+          <section className="sheet p-5 md:col-span-5" aria-labelledby="job-h">
+            <h2 id="job-h" className="text-[17px] font-bold leading-6">Job intake</h2>
+            {file ? (
+              <div className="mt-4 flex h-[200px] flex-col items-center justify-center gap-3 rounded-md border border-rule bg-well px-4 text-center transition-all duration-200">
+                <span className="text-route"><IconCube /></span>
+                <div className="max-w-full">
+                  <p className="truncate font-mono text-[13px] font-semibold">{file.name}</p>
+                  <p className="font-mono text-[12px] text-ink-2">{fmtSize(file.size)}</p>
+                </div>
+                <button type="button" onClick={() => { setFile(null); setReply(''); setError(''); setSteps(['pending', 'pending', 'pending', 'pending']); }} disabled={running}
+                  className="inline-flex h-9 items-center gap-1 rounded-md px-3 text-[13px] font-semibold text-route hover:bg-route/10 active:bg-route/15 disabled:opacity-40 disabled:hover:bg-transparent">
+                  <IconX />Remove
+                </button>
+              </div>
+            ) : (
+              <div
+                onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(e) => { e.preventDefault(); setDragging(false); choose(e.dataTransfer.files[0]); }}
+                className={`mt-4 flex h-[200px] flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed px-4 text-center transition-colors duration-150 ${dragging ? 'border-route bg-route-container' : 'border-rule-strong bg-well'}`}
+              >
+                <span className="text-route"><IconUpload /></span>
+                <p className="text-[15px]">Drop an STL, OBJ or 3MF here (up to 4&nbsp;MB)</p>
+                <button type="button" onClick={() => input.current?.click()} className="inline-flex h-10 items-center rounded-md bg-route-container px-4 text-[15px] font-semibold text-sign hover:brightness-95 active:brightness-90">
+                  Choose a file
+                </button>
+              </div>
+            )}
+            <input ref={input} type="file" accept={ACCEPT} className="sr-only" aria-label="Choose a model file" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} />
+
+            <label htmlFor="msg" className="mt-5 block text-[13px] font-semibold">Material and color</label>
+            <input id="msg" value={message} onChange={(e) => setMessage(e.target.value)} disabled={running} maxLength={300}
+              placeholder="e.g. black PETG"
+              className="mt-1.5 h-10 w-full rounded-md border border-rule-strong bg-well px-3 text-[15px] text-ink placeholder:text-ink-2 focus:border-2 focus:border-route disabled:opacity-40" />
+            <p className="mt-1.5 text-[12px] text-ink-2">Leave it empty for white PLA.</p>
+
+            <div className="fixed inset-x-0 bottom-0 z-10 border-t border-rule bg-sheet p-4 md:static md:mt-5 md:border-0 md:bg-transparent md:p-0">
+              <button type="button" onClick={run} disabled={!file || running}
+                className="btn-primary h-12 w-full rounded-md text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40 md:h-10">
+                {running ? 'Working...' : 'Prepare settings'}
+              </button>
+            </div>
+          </section>
+
+          <section className="sheet p-5 md:col-span-7" aria-labelledby="run-h">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 id="run-h" className="text-[17px] font-bold leading-6">Traveler</h2>
+              <p className="truncate font-mono text-[12px] text-ink-2">{file ? file.name : 'no file on this traveler'}</p>
+            </div>
+            <ol className="mt-4 divide-y divide-rule border-y border-rule">
+              {OPS.map((op, i) => {
+                const st = steps[i];
+                return (
+                  <li key={op.no} className={`grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-3 px-1 py-3 transition-colors duration-150 sm:grid-cols-[2.5rem_1fr_9rem_7.5rem] ${st === 'active' ? 'bg-route-container' : ''}`}>
+                    <span className="font-mono text-[13px] font-semibold text-ink-2">{op.no}</span>
+                    <div className="min-w-0">
+                      <p className={`text-[15px] ${st === 'pending' ? 'font-medium text-ink-2' : 'font-bold'}`}>{op.name}</p>
+                      <p className="text-[12px] text-ink-2 sm:hidden">{op.who}</p>
+                    </div>
+                    <p className="hidden text-[13px] text-ink-2 sm:block">{op.who}</p>
+                    <div className="flex min-h-8 items-center justify-end gap-2">
+                      {st === 'pending' && <span className="h-6 w-16 rounded-[4px] border border-dashed border-rule-strong" aria-label="not started" />}
+                      {st === 'active' && <span className="pm-working stamp !rotate-0 text-route !shadow-none">Running</span>}
+                      {st === 'done' && (
+                        <>
+                          <span className="font-mono text-[12px] text-ink-2">{times[i] !== null ? `${times[i]} s` : ''}</span>
+                          <span className="stamp stamp-land text-route">OK</span>
+                        </>
+                      )}
+                      {st === 'failed' && <span className="stamp stamp-land text-[var(--bad)]">Stopped</span>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="sr-only" role="status" aria-live="polite">{live}</p>
+
+            {!running && !reply && !error && steps.every((s) => s === 'pending') && (
+              <p className="mt-4 text-[13px] text-ink-2">Code measures the file, two agents judge it and choose settings, then one row is saved. Each operation is stamped as it finishes.</p>
+            )}
+            {error && (
+              <div role="alert" className="pm-rise mt-4 flex items-start gap-3 rounded-md bg-[var(--bad-bg)] p-4 text-[var(--bad)]">
+                <span className="mt-0.5"><IconOctagon /></span>
+                <div className="flex-1 text-[15px]">
+                  <p className="font-semibold">{error}</p>
+                  {file && !running && <button type="button" onClick={run} className="mt-2 inline-flex h-9 items-center rounded-md px-3 text-[13px] font-semibold underline underline-offset-2 hover:bg-black/5">Try again</button>}
+                </div>
+              </div>
+            )}
+            {reply && (
+              <div className="pm-rise mt-4 rounded-md border border-rule bg-well p-4">
+                <p className="text-[13px] font-bold">Inspector&apos;s note</p>
+                <p className="mt-1.5 whitespace-pre-line text-[15px] leading-[22px]">{reply}</p>
+              </div>
+            )}
+          </section>
         </div>
-      )}
 
-      <div className={`mt-2 grid gap-6 md:grid-cols-12 ${broke ? 'hidden' : ''}`}>
-        <section className="card p-5 md:col-span-5" aria-labelledby="job-h">
-          <h2 id="job-h" className="text-[17px] font-semibold leading-6">Job</h2>
-          {file ? (
-            <div className="mt-4 flex h-[220px] flex-col items-center justify-center gap-3 rounded-xl border border-line bg-surface-2 px-4 text-center transition-all duration-200">
-              <span className="text-primary"><IconCube /></span>
-              <div className="max-w-full">
-                <p className="truncate font-mono text-[13px] font-medium">{file.name}</p>
-                <p className="text-[12px] text-ink-2">{fmtSize(file.size)}</p>
+        <section className="sheet mt-6 overflow-hidden" aria-labelledby="rows-h">
+          <h2 id="rows-h" className="px-5 pt-5 text-[17px] font-bold leading-6">Filed travelers</h2>
+          {rowsError && <p role="alert" className="mx-5 mt-4 rounded-md bg-[var(--bad-bg)] p-3 text-[13px] font-semibold text-[var(--bad)]">{rowsError}</p>}
+          {rows === null && !rowsError && <div className="mx-5 mt-4 h-24 animate-pulse rounded-md bg-well" aria-label="Loading saved settings" />}
+          {rows && rows.length === 0 && (
+            <div className="mx-5 mt-4 flex flex-col items-center gap-2 rounded-md bg-well px-4 py-10 text-center text-ink-2">
+              <IconList />
+              <p className="max-w-md text-[15px]">No filed travelers yet. Drop a model to run the first job; each run saves one row with size, layer height, infill, walls, supports, risk and verdict.</p>
+            </div>
+          )}
+          {rows && rows.length > 0 && (
+            <>
+              <div className="mt-4 hidden overflow-x-auto md:block">
+                <table className="w-full text-left text-[15px]">
+                  <thead>
+                    <tr className="bg-sign text-[13px] font-semibold text-white">
+                      {['Order', 'File', 'Material', 'Color', 'Size (mm)', 'Layer', 'Infill', 'Walls', 'Supports', 'Risk', 'Verdict'].map((h) => <th key={h} scope="col" className="h-10 whitespace-nowrap px-3">{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r.order_id} className={`border-b border-rule last:border-0 ${r.order_id === newest ? 'pm-flash' : ''}`}>
+                        <td className="h-11 whitespace-nowrap px-3 font-mono text-[13px] font-semibold">{r.order_id}</td>
+                        <td className="max-w-[180px] truncate px-3 font-mono text-[13px]" title={r.file}>{r.file}</td>
+                        <td className="px-3">{r.material}</td>
+                        <td className="px-3">{r.color}</td>
+                        <td className="whitespace-nowrap px-3">{r.size_mm}</td>
+                        <td className="whitespace-nowrap px-3">{r.layer_height}</td>
+                        <td className="whitespace-nowrap px-3">{r.infill}</td>
+                        <td className="px-3">{r.walls}</td>
+                        <td className="px-3">{r.supports ? 'Yes' : 'No'}</td>
+                        <td className="px-3">{riskPlate(r.risk)}</td>
+                        <td className="px-3">{verdictPlate(r.reader_verdict)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-              <button type="button" onClick={() => { setFile(null); setReply(''); setError(''); setSteps(['pending', 'pending', 'pending', 'pending']); }} disabled={running}
-                className="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-[13px] font-medium text-primary hover:bg-primary/10 active:bg-primary/15 disabled:opacity-40 disabled:hover:bg-transparent">
-                <IconX />Remove
-              </button>
-            </div>
-          ) : (
-            <div
-              onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={(e) => { e.preventDefault(); setDragging(false); choose(e.dataTransfer.files[0]); }}
-              className={`mt-4 flex h-[220px] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-4 text-center transition-colors duration-150 ${dragging ? 'border-primary bg-primary/10' : 'border-line-strong bg-surface-2'}`}
-            >
-              <span className="text-primary"><IconUpload /></span>
-              <p className="text-[15px]">Drop an STL, OBJ or 3MF here (up to 4&nbsp;MB)</p>
-              <button type="button" onClick={() => input.current?.click()} className="inline-flex h-10 items-center rounded-lg bg-primary-container px-4 text-[15px] font-medium text-on-primary-container hover:brightness-95 active:brightness-90 md:h-10">
-                Choose a file
-              </button>
-            </div>
-          )}
-          <input ref={input} type="file" accept={ACCEPT} className="sr-only" aria-label="Choose a model file" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} />
-
-          <label htmlFor="msg" className="mt-5 block text-[13px] font-medium">Material and color</label>
-          <input id="msg" value={message} onChange={(e) => setMessage(e.target.value)} disabled={running} maxLength={300}
-            placeholder="e.g. black PETG"
-            className="mt-1.5 h-10 w-full rounded-lg border border-line-strong bg-surface-2 px-3 text-[15px] text-ink placeholder:text-ink-2 focus:border-2 focus:border-primary disabled:opacity-40" />
-          <p className="mt-1.5 text-[12px] text-ink-2">Leave it empty for white PLA.</p>
-
-          <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface p-4 md:static md:mt-5 md:border-0 md:bg-transparent md:p-0">
-            <button type="button" onClick={run} disabled={!file || running}
-              className="h-12 w-full rounded-lg bg-primary text-[15px] font-medium text-on-primary hover:brightness-110 active:brightness-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100 md:h-10">
-              {running ? 'Working...' : 'Prepare settings'}
-            </button>
-          </div>
-        </section>
-
-        <section className="card p-5 md:col-span-7" aria-labelledby="run-h">
-          <h2 id="run-h" className="text-[17px] font-semibold leading-6">Run</h2>
-          <ol className="mt-4 space-y-0">
-            {STEPS.map((name, i) => {
-              const st = steps[i];
-              return (
-                <li key={name} className="relative flex gap-3 pb-5 last:pb-0">
-                  {i < STEPS.length - 1 && <span aria-hidden className={`absolute left-[9px] top-6 h-[calc(100%-1.5rem)] w-0.5 transition-colors duration-200 ${st === 'done' ? 'bg-primary' : 'bg-line'}`} />}
-                  <span className="relative mt-0.5 flex h-5 w-5 items-center justify-center" aria-hidden>
-                    {st === 'pending' && <span className="h-3 w-3 rounded-full border-2 border-ink-2" />}
-                    {st === 'active' && <span className="pm-pulse h-3 w-3 rounded-full bg-primary" />}
-                    {st === 'done' && <span className="text-primary"><IconCheck /></span>}
-                    {st === 'failed' && <span className="text-[var(--bad)]"><IconX /></span>}
-                  </span>
-                  <div className="flex flex-1 items-baseline justify-between">
-                    <span className={`text-[15px] ${st === 'pending' ? 'text-ink-2' : 'font-medium'}`}>{name}</span>
-                    <span className="text-[12px] text-ink-2">{st === 'done' && times[i] !== null ? `${times[i]} s` : st === 'active' ? 'working' : st === 'failed' ? 'failed' : ''}</span>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          <p className="sr-only" role="status" aria-live="polite">{live}</p>
-
-          {!running && !reply && !error && steps.every((s) => s === 'pending') && (
-            <p className="mt-5 text-[13px] text-ink-2">Your AI team measures the file, reads the numbers, picks settings, then saves one row.</p>
-          )}
-          {error && (
-            <div role="alert" className="pm-rise mt-5 flex items-start gap-3 rounded-xl bg-[var(--bad-bg)] p-4 text-[var(--bad)]">
-              <span className="mt-0.5"><IconAlert /></span>
-              <div className="flex-1 text-[15px]">
-                <p>{error}</p>
-                {file && !running && <button type="button" onClick={run} className="mt-2 inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium underline underline-offset-2 hover:bg-black/5">Try again</button>}
-              </div>
-            </div>
-          )}
-          {reply && (
-            <blockquote className="pm-rise mt-5 whitespace-pre-line rounded-xl bg-surface-2 p-4 text-[15px] leading-[22px]">{reply}</blockquote>
+              <ul className="space-y-3 p-5 pt-4 md:hidden">
+                {rows.map((r) => (
+                  <li key={r.order_id} className={`rounded-md border border-rule p-3 ${r.order_id === newest ? 'pm-flash' : ''}`}>
+                    <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-[13px] font-semibold">{r.file}</span>{verdictPlate(r.reader_verdict)}</div>
+                    <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[13px]">
+                      <div><dt className="text-ink-2">Material</dt><dd>{r.material}, {r.color}</dd></div>
+                      <div><dt className="text-ink-2">Size (mm)</dt><dd>{r.size_mm}</dd></div>
+                      <div><dt className="text-ink-2">Layer, infill</dt><dd>{r.layer_height}, {r.infill}</dd></div>
+                      <div><dt className="text-ink-2">Walls</dt><dd>{r.walls}</dd></div>
+                      <div><dt className="text-ink-2">Supports</dt><dd>{r.supports ? 'Yes' : 'No'}</dd></div>
+                      <div><dt className="text-ink-2">Risk</dt><dd>{riskPlate(r.risk)}</dd></div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </section>
       </div>
-
-      <section className="card mt-6 p-5" aria-labelledby="rows-h">
-        <h2 id="rows-h" className="text-[17px] font-semibold leading-6">Recent settings</h2>
-        {rowsError && <p role="alert" className="mt-4 rounded-xl bg-[var(--bad-bg)] p-3 text-[13px] text-[var(--bad)]">{rowsError}</p>}
-        {rows === null && !rowsError && <div className="mt-4 h-24 animate-pulse rounded-xl bg-surface-2" aria-label="Loading saved settings" />}
-        {rows && rows.length === 0 && (
-          <div className="mt-4 flex flex-col items-center gap-2 rounded-xl bg-surface-2 px-4 py-10 text-center text-ink-2">
-            <IconList />
-            <p className="max-w-md text-[15px]">No saved settings yet. Each run adds one row: size, layer height, infill, walls, supports, risk and verdict.</p>
-          </div>
-        )}
-        {rows && rows.length > 0 && (
-          <>
-            <div className="mt-4 hidden overflow-x-auto md:block">
-              <table className="w-full text-left text-[15px]">
-                <thead>
-                  <tr className="bg-surface-2 text-[13px] font-medium text-ink-2">
-                    {['Order', 'File', 'Material', 'Color', 'Size (mm)', 'Layer', 'Infill', 'Walls', 'Supports', 'Risk', 'Verdict'].map((h) => <th key={h} scope="col" className="h-10 whitespace-nowrap px-3 first:rounded-l-lg last:rounded-r-lg">{h}</th>)}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r.order_id} className={`border-b border-line last:border-0 ${r.order_id === newest ? 'pm-flash' : ''}`}>
-                      <td className="h-11 whitespace-nowrap px-3 font-mono text-[13px]">{r.order_id}</td>
-                      <td className="max-w-[180px] truncate px-3 font-mono text-[13px]" title={r.file}>{r.file}</td>
-                      <td className="px-3">{r.material}</td>
-                      <td className="px-3">{r.color}</td>
-                      <td className="whitespace-nowrap px-3">{r.size_mm}</td>
-                      <td className="whitespace-nowrap px-3">{r.layer_height}</td>
-                      <td className="whitespace-nowrap px-3">{r.infill}</td>
-                      <td className="px-3">{r.walls}</td>
-                      <td className="px-3">{r.supports ? 'Yes' : 'No'}</td>
-                      <td className="px-3">{riskChip(r.risk)}</td>
-                      <td className="px-3">{verdictChip(r.reader_verdict)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <ul className="mt-4 space-y-3 md:hidden">
-              {rows.map((r) => (
-                <li key={r.order_id} className={`rounded-xl border border-line p-3 ${r.order_id === newest ? 'pm-flash' : ''}`}>
-                  <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-[13px] font-medium">{r.file}</span>{verdictChip(r.reader_verdict)}</div>
-                  <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[13px]">
-                    <div><dt className="text-ink-2">Material</dt><dd>{r.material}, {r.color}</dd></div>
-                    <div><dt className="text-ink-2">Size (mm)</dt><dd>{r.size_mm}</dd></div>
-                    <div><dt className="text-ink-2">Layer, infill</dt><dd>{r.layer_height}, {r.infill}</dd></div>
-                    <div><dt className="text-ink-2">Walls</dt><dd>{r.walls}</dd></div>
-                    <div><dt className="text-ink-2">Supports</dt><dd>{r.supports ? 'Yes' : 'No'}</dd></div>
-                    <div><dt className="text-ink-2">Risk</dt><dd>{riskChip(r.risk)}</dd></div>
-                  </dl>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
     </div>
   );
 }
