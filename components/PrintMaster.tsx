@@ -44,7 +44,7 @@ function Plate({ tone, label }: { tone: 'ok' | 'warn' | 'bad'; label: string }) 
     </span>
   );
 }
-const verdictPlate = (v: string) => <Plate tone={v === 'PRINTABLE' ? 'ok' : v === 'REJECT' ? 'bad' : 'warn'} label={v === 'PRINTABLE WITH WARNINGS' ? 'Printable with warnings' : v === 'PRINTABLE' ? 'Printable' : v === 'REJECT' ? 'Rejected' : v} />;
+const verdictPlate = (v: string) => <Plate tone={v === 'PRINTABLE' ? 'ok' : v === 'REJECT' ? 'bad' : 'warn'} label={v === 'PRINTABLE WITH WARNINGS' ? 'With warnings' : v === 'PRINTABLE' ? 'Printable' : v === 'REJECT' ? 'Rejected' : v} />;
 const riskPlate = (r: Row['risk']) => <Plate tone={r === 'low' ? 'ok' : r === 'medium' ? 'warn' : 'bad'} label={`${r[0].toUpperCase()}${r.slice(1)} risk`} />;
 
 export default function PrintMaster() {
@@ -151,7 +151,7 @@ export default function PrintMaster() {
       <header className="bg-sign text-white">
         <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-4 md:h-16 md:px-6">
           <div className="flex items-center gap-2.5 text-[20px] font-extrabold tracking-tight"><span className="text-white"><IconCube /></span>Print Master</div>
-          <p className="hidden text-[13px] font-medium text-sign-2 sm:block">Job traveler &middot; build volume 256 mm</p>
+          <p className="hidden text-[13px] font-medium text-sign-2 sm:block">Job traveler, build volume 256 mm</p>
         </div>
       </header>
       <h1 className="sr-only">Print Master</h1>
@@ -285,7 +285,7 @@ export default function PrintMaster() {
                 <table className="w-full text-left text-[15px]">
                   <thead>
                     <tr className="bg-sign text-[13px] font-semibold text-white">
-                      {['Order', 'File', 'Material', 'Size (mm)', 'Layer', 'Infill', 'Walls', 'Supports', 'Risk', 'Verdict'].map((h) => <th key={h} scope="col" className="h-10 whitespace-nowrap px-2.5">{h}</th>)}
+                      {['Order', 'File', 'Material', 'Size (mm)', 'Layer, infill', 'Walls', 'Supports', 'Risk', 'Verdict'].map((h) => <th key={h} scope="col" className="h-10 whitespace-nowrap px-2.5">{h}</th>)}
                     </tr>
                   </thead>
                   <tbody>
@@ -295,9 +295,8 @@ export default function PrintMaster() {
                         <td className="max-w-[180px] truncate px-3 font-mono text-[13px]" title={r.file}>{r.file}</td>
                         <td className="whitespace-nowrap px-2.5">{r.material}, {r.color}</td>
                         <td className="whitespace-nowrap px-2.5">{r.size_mm}</td>
-                        <td className="whitespace-nowrap px-2.5">{r.layer_height}</td>
-                        <td className="max-w-[150px] truncate px-2.5" title={r.infill}>{r.infill}</td>
-                        <td className="max-w-[170px] truncate px-2.5" title={r.walls}>{r.walls}</td>
+                        <td className="px-2.5"><div className="line-clamp-2 max-w-[160px] text-[14px] leading-5" title={`${r.layer_height}, ${r.infill}`}>{r.layer_height}, {r.infill}</div></td>
+                        <td className="px-2.5"><div className="line-clamp-2 max-w-[130px] text-[14px] leading-5" title={r.walls}>{r.walls}</div></td>
                         <td className="px-2.5">{r.supports ? 'Yes' : 'No'}</td>
                         <td className="px-2.5">{riskPlate(r.risk)}</td>
                         <td className="px-2.5">{verdictPlate(r.reader_verdict)}</td>
