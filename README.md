@@ -45,6 +45,7 @@ The AI never invents measurements: every number comes from code. Hard rules are 
 
 | | |
 |---|---|
+| Assignment report (by grading criterion) | `docs/assignment-report.md` |
 | Plan and design (Superpowers) | `docs/superpowers/specs/`, `docs/superpowers/plans/` |
 | n8n vs app runs | `docs/compare-n8n.md` |
 | Code review findings and fixes | `docs/review.md` |
