@@ -29,7 +29,7 @@ export async function* handleChat(form: FormData, deps: ChatDeps): AsyncGenerato
   try {
     const file = form.get('file');
     const message = String(form.get('message') ?? '').slice(0, 2000);
-    const orderId = 'ORD-' + Date.now().toString(36).toUpperCase();
+    const orderId = 'ORD-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
     const sessionId = String(form.get('sessionId') ?? '').slice(0, 80) || orderId;
 
     let measure: MeasureResult = { ok: false, reason: 'No file attached.' };

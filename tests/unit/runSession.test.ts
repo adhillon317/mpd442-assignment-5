@@ -77,3 +77,18 @@ test('the session is created with the agent, environment and budget', async () =
   await runSession(client, { ...base, onToolUse: noTools });
   expect(sent[0].create).toEqual({ agent: 'agent_1', environment_id: 'env_1', budget: { type: 'limit', max_list_cost: { amount: '50', currency: 'USD' } } });
 });
+
+test('a truly hung stream (async generator whose return() queues behind next()) still times out promptly', async () => {
+  async function* hung() { await new Promise(() => {}); yield { type: 'agent.message' }; }
+  const sent: unknown[] = [];
+  const client = {
+    beta: { sessions: {
+      create: async () => ({ id: 's' }),
+      events: { stream: async () => hung(), send: async (_id: string, { events }: { events: unknown[] }) => { sent.push(...events); return {}; } },
+    } },
+  } as unknown as Parameters<typeof runSession>[0];
+  const t0 = Date.now();
+  const r = await runSession(client, { ...base, deadlineMs: 50, onToolUse: noTools });
+  expect(r.stopReason).toBe('timeout');
+  expect(Date.now() - t0).toBeLessThan(1000);
+});

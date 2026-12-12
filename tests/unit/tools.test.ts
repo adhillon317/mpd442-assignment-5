@@ -46,12 +46,13 @@ test('a hostile file name reaches the runner only in sanitized form', async () =
   expect(calls[0].input).not.toContain(hostile);
 });
 
-test('a TOO LARGE model still goes to the Reader so it can explain', async () => {
+test('a TOO LARGE model is rejected in code and the Reader is not called (superseded: it used to go to the Reader)', async () => {
   const { boxTris } = await import('../fixtures/builders');
   const c = ctx({ measure: measureMesh(toBinaryStl(boxTris(0, 0, 0, 300, 10, 10)), 'bar.stl') });
-  const { run, calls } = recorder('VERDICT: REJECT');
-  await readerTool(c, run)();
-  expect(calls[0].input).toContain('TOO LARGE');
+  const { run, calls } = recorder('VERDICT: PRINTABLE');
+  const out = await readerTool(c, run)();
+  expect(calls).toHaveLength(0);
+  expect(out).toMatch(/VERDICT: REJECT[\s\S]*256 mm/);
 });
 
 test('settingsTool before readerTool returns an error and does not call the runner', async () => {

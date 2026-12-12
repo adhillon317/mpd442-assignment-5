@@ -22,7 +22,7 @@ const SUPPORTED = 'This service reads STL, OBJ and 3MF files only.';
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
 export function measureMesh(buf: Buffer, fileName: string): MeasureResult {
-  const ext = (fileName.split('.').pop() || '').toLowerCase();
+  const ext = (fileName.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
   let tris: Tri[];
   let format: Measurements['format'];
   try {

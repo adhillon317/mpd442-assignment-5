@@ -10,6 +10,7 @@ export interface RequestContext {
   material: string;
   color: string;
   readerReport?: string;
+  settingsReport?: string;
   saved: boolean;
 }
 

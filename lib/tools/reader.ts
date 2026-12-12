@@ -7,6 +7,11 @@ export function readerTool(ctx: RequestContext, run: AgentRunner): () => Promise
       ctx.readerReport = `VERDICT: REJECT\nFile: ${sanitizeFileName(ctx.fileName)}\nReason: ${ctx.measure.reason}`;
       return ctx.readerReport;
     }
+    if (ctx.measure.measurements.fit !== 'FITS') {
+      const s = ctx.measure.measurements.sizeMm;
+      ctx.readerReport = `VERDICT: REJECT\nFile: ${sanitizeFileName(ctx.fileName)}\nReason: the model is ${s.x} x ${s.y} x ${s.z} mm and does not fit the 256 mm build volume.`;
+      return ctx.readerReport;
+    }
     const input =
       `File: ${sanitizeFileName(ctx.fileName)}\n` +
       `Build volume: 256 x 256 x 256 mm. Overhang limit: 45 degrees from vertical.\n` +

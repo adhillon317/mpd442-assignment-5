@@ -90,7 +90,9 @@ export async function runSession(client: ClaudeClientLike, opts: RunOptions): Pr
       }
     }
   } finally {
-    await it.return?.();
+    // Do not await: on a hung stream return() queues behind the pending next() and would hold us past the deadline.
+    (stream as { controller?: AbortController }).controller?.abort();
+    void Promise.resolve(it.return?.()).catch(() => undefined);
   }
   return { text, sessionId: session.id, stopReason, toolCalls };
 }

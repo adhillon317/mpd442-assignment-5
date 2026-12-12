@@ -13,6 +13,7 @@ export function settingsTool(
       color: input.color?.trim() || ctx.color,
       notes: input.notes ?? '',
     };
-    return run('settings', JSON.stringify(payload));
+    ctx.settingsReport = await run('settings', JSON.stringify(payload));
+    return ctx.settingsReport;
   };
 }

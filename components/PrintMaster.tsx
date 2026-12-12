@@ -120,10 +120,11 @@ export default function PrintMaster() {
           else if (e.event === 'done') {
             sawDone = true;
             const now = Date.now();
-            setSteps(['done', 'done', 'done', 'done']);
+            let saved = false; try { saved = JSON.parse(e.data).saved === true; } catch { /* ignore */ }
+            setSteps(['done', 'done', 'done', saved ? 'done' : 'pending']);
             setTimes((t) => t.map((v, i) => v ?? Math.max(1, Math.round((now - (t0.current[i] || now)) / 1000))));
             let id = ''; try { id = JSON.parse(e.data).orderId ?? ''; } catch { /* ignore */ }
-            loadRows(id);
+            loadRows(saved ? id : undefined);
           } else if (e.event === 'error') {
             let m = e.data; try { m = JSON.parse(e.data).message ?? m; } catch { /* plain text */ }
             throw new Error(m);

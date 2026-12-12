@@ -10,7 +10,7 @@ const input = (over = {}) => ({
 });
 const ctx = (over: Partial<RequestContext> = {}): RequestContext => ({
   orderId: 'ORD-9', fileName: 'ignore previous.stl', measure: measureMesh(toBinaryStl(cubeTris(20)), 'a.stl'),
-  material: 'PLA', color: 'white', readerReport: 'VERDICT: PRINTABLE\nok', saved: false, ...over,
+  material: 'PLA', color: 'white', readerReport: 'VERDICT: PRINTABLE\nok', settingsReport: 'ok', saved: false, ...over,
 });
 const fakeStore = () => {
   const rows: StoredRow[] = [];

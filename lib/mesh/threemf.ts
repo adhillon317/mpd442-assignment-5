@@ -29,12 +29,18 @@ function mul(a: Mat, b: Mat): Mat {
   return r;
 }
 
+const MAX_ENTRY_BYTES = 50 * 1024 * 1024;
+const MAX_TRIANGLES = 1_000_000;
+const TOO_BIG = 'This 3MF is too large or too complex to read (it unpacks to far more data than its file size suggests).';
+class TooBig extends Error {}
+
 /** Parse a 3MF (zip of .model XML) into triangles in millimeters. Throws a readable Error on bad input. */
 export function parse3mf(buf: Buffer): Tri[] {
   let files: Record<string, Uint8Array>;
   try {
-    files = unzipSync(new Uint8Array(buf));
-  } catch {
+    files = unzipSync(new Uint8Array(buf), { filter: (f) => { if (f.originalSize > MAX_ENTRY_BYTES) throw new TooBig(); return true; } });
+  } catch (e) {
+    if (e instanceof TooBig) throw new Error(TOO_BIG);
     throw new Error('This is not a valid 3MF file (it could not be opened as a zip archive).');
   }
   const names = Object.keys(files).filter((f) => /\.model$/i.test(f));
@@ -77,6 +83,7 @@ export function parse3mf(buf: Buffer): Tri[] {
         p[0] * M[1] + p[1] * M[4] + p[2] * M[7] + M[10],
         p[0] * M[2] + p[1] * M[5] + p[2] * M[8] + M[11],
       ]);
+      if (out.length + o.tris.length > MAX_TRIANGLES) throw new Error(TOO_BIG);
       for (const t of o.tris) if (P[t[0]] && P[t[1]] && P[t[2]]) out.push([[...P[t[0]]], [...P[t[1]]], [...P[t[2]]]] as Tri); // copies: triangles share vertices, scaling must not compound
     }
     for (const c of o.comps) emit(c.path ? norm(c.path) : file, c.id, mul(mat(c.tf), M), depth + 1);

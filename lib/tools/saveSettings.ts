@@ -1,6 +1,6 @@
 import type { SettingsRow } from '@/lib/types';
 import { parseVerdict, type RequestContext } from './context';
-import { sanitizeFileName, validateSettings } from './validate';
+import { applyDefaults, sanitizeFileName, validateSettings } from './validate';
 
 export type StoredRow = SettingsRow & { sessionId: string; measurements: unknown; readerVerdict: string };
 export interface SettingsStore {
@@ -22,14 +22,18 @@ export function saveSettingsTool(ctx: RequestContext, store: SettingsStore, sess
   return async (input) => {
     if (ctx.saved) return 'Error: a settings row was already saved for this order. Do not save again.';
     if (!ctx.measure.ok) return `Error: the model could not be read (${ctx.measure.reason}); nothing was saved.`;
+    if (ctx.measure.measurements.fit !== 'FITS') return 'Error: the model does not fit the build volume; nothing was saved.';
     const verdict = parseVerdict(ctx.readerReport);
     if (!verdict) return 'Error: no Reader verdict yet. Call reader and settings first; nothing was saved.';
     if (verdict === 'REJECT') return 'Error: the Reader rejected this model; nothing was saved.';
+    if (!ctx.settingsReport) return 'Error: call settings before saving. Nothing was saved.';
     const problem = checkInput(input ?? {});
     if (problem) return `Error: invalid input, ${problem}. Nothing was saved.`;
 
     const { row, corrections } = validateSettings(ctx.measure.measurements, {
-      ...input, orderId: ctx.orderId, file: sanitizeFileName(ctx.fileName),
+      ...input, ...applyDefaults(input.material, input.color),
+      sizeMm: `${ctx.measure.measurements.sizeMm.x} x ${ctx.measure.measurements.sizeMm.y} x ${ctx.measure.measurements.sizeMm.z}`,
+      orderId: ctx.orderId, file: sanitizeFileName(ctx.fileName),
     });
     ctx.saved = true; // claim first so a repeated call cannot double insert
     try {
