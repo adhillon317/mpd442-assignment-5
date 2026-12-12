@@ -226,7 +226,7 @@ export default function PrintMaster() {
               <div className="min-w-0">
                 <h2 id="run-h" className="text-[24px] font-extrabold leading-8 tracking-tight">Traveler</h2>
                 <p className="mt-0.5 break-words text-[13px] text-ink-2">
-                  {file ? <>No. <span className="font-mono font-semibold text-ink">{filed ? filed.order_id : 'pending'}</span> · <span className="font-mono">{file.name}</span>{jobDate ? ` · ${jobDate}` : ''}</> : 'No file on this traveler'}
+                  {file ? <>No. <span className="font-mono font-semibold text-ink">{filed ? filed.order_id : 'pending'}</span><span className="mx-2 text-rule-strong" aria-hidden="true">/</span><span className="font-mono [overflow-wrap:anywhere]">{file.name}</span>{jobDate && <><span className="mx-2 text-rule-strong" aria-hidden="true">/</span>{jobDate}</>}</> : 'No file on this traveler'}
                 </p>
               </div>
               {filed && <div className="pm-rise shrink-0 pt-1">{verdictPlate(filed.reader_verdict)}</div>}
@@ -308,11 +308,11 @@ export default function PrintMaster() {
                         <td className="max-w-[180px] truncate px-3 font-mono text-[13px]" title={r.file}>{r.file}</td>
                         <td className="whitespace-nowrap px-2.5">{r.material}, {r.color}</td>
                         <td className="whitespace-nowrap px-2.5">{r.size_mm}</td>
-                        <td className="px-2.5"><div className="line-clamp-2 max-w-[160px] text-[14px] leading-5" title={`${r.layer_height}, ${r.infill}`}>{r.layer_height}, {r.infill}</div></td>
-                        <td className="px-2.5"><div className="line-clamp-2 max-w-[130px] text-[14px] leading-5" title={r.walls}>{r.walls}</div></td>
+                        <td className="px-2.5"><div className="max-w-[170px] text-[14px] leading-5" title={`${r.layer_height}, ${r.infill}`}>{r.layer_height}, {r.infill}</div></td>
+                        <td className="px-2.5"><div className="max-w-[170px] text-[14px] leading-5" title={r.walls}>{r.walls}</div></td>
                         <td className="px-2.5">{r.supports ? 'Yes' : 'No'}</td>
                         <td className="px-2.5">{riskPlate(r.risk)}</td>
-                        <td className="px-2.5">{verdictPlate(r.reader_verdict)}</td>
+                        <td className="pl-2.5 pr-4">{verdictPlate(r.reader_verdict)}</td>
                       </tr>
                     ))}
                   </tbody>
